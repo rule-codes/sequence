@@ -1,0 +1,11 @@
+description: "Sequence.Protocol with ~Copyable element support, lazy map/filter/flatMap/prefix/drop pipelines, fluent terminal ops, and a Myers-diff implementation."
+topics:
+  - primitives
+  - sequence
+  - iterator
+  - data-structures
+  - lazy
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
