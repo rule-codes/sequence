@@ -69,3 +69,9 @@ extension Sequence.Span.Iterator {
         return element
     }
 }
+
+extension Swift::Span {
+
+    @available(*, deprecated, renamed: "Sequence.Span.Iterator")
+    public typealias Iterator = Sequence.Span.Iterator<Element>
+}
