@@ -3,10 +3,10 @@ public import Carrier
 public import Iterator
 public import Ordinal
 
-extension Swift::Span.Iterator {
+extension Sequence.Span {
 
     @safe
-    public struct Batch: ~Escapable, ~Copyable,
+    public struct Iterator<Element>: ~Escapable, ~Copyable,
         __IteratorChunkProtocol
     {
         @usableFromInline
@@ -28,7 +28,7 @@ extension Swift::Span.Iterator {
     }
 }
 
-extension Swift::Span.Iterator {
+extension Sequence.Span.Iterator {
 
     public typealias Failure = Never
 

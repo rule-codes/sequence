@@ -341,7 +341,7 @@ extension `Sequence.Chunk.Demand Tests` {
         @Test
         func `A span iterator preserves its remaining elements across zero demand`() {
             let values = [10, 20, 30]
-            var iterator = Swift::Span<Int>.Iterator(span: values.span)
+            var iterator = Sequence.Span.Iterator<Int>(span: values.span)
             let initialIsEmpty = iterator.next(maximumCount: Cardinal.zero).isEmpty
             #expect(initialIsEmpty)
             #expect(iterator.remaining == 3)
@@ -365,7 +365,7 @@ extension `Sequence.Chunk.Demand Tests` {
         @Test
         func `A span batch iterator preserves its remaining elements across zero demand`() {
             let values = [10, 20, 30]
-            var iterator = Swift::Span<Int>.Iterator.Batch(span: values.span)
+            var iterator = Sequence.Span.Iterator<Int>.Batch(span: values.span)
             let initialIsEmpty = iterator.next(maximumCount: Cardinal.zero).isEmpty
             #expect(initialIsEmpty)
             #expect(iterator.remaining == 3)

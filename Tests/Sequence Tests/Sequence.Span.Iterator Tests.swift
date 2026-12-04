@@ -23,7 +23,7 @@ extension `Sequence Tests`.`Span iterators preserve element order and exhaustion
         let array = [10, 20, 30]
         array.withUnsafeBufferPointer { buffer in
             let span = unsafe Span(_unsafeElements: buffer)
-            var iterator = Swift::Span<Int>.Iterator(span: span)
+            var iterator = Sequence.Span.Iterator<Int>(span: span)
             #expect(iterator.next() == 10)
             #expect(iterator.next() == 20)
             #expect(iterator.next() == 30)
@@ -36,7 +36,7 @@ extension `Sequence Tests`.`Span iterators preserve element order and exhaustion
         let array = [1, 2]
         array.withUnsafeBufferPointer { buffer in
             let span = unsafe Span(_unsafeElements: buffer)
-            var iterator = Swift::Span<Int>.Iterator(span: span)
+            var iterator = Sequence.Span.Iterator<Int>(span: span)
 
             var empty = iterator.isEmpty
             #expect(!empty)
@@ -56,7 +56,7 @@ extension `Sequence Tests`.`Span iterators preserve element order and exhaustion
         let array = [1, 2, 3]
         array.withUnsafeBufferPointer { buffer in
             let span = unsafe Span(_unsafeElements: buffer)
-            var iterator = Swift::Span<Int>.Iterator(span: span)
+            var iterator = Sequence.Span.Iterator<Int>(span: span)
 
             var rem = iterator.remaining
             #expect(rem == 3)
@@ -82,7 +82,7 @@ extension `Sequence Tests`.`Span iterators preserve element order and exhaustion
         let array: [Int] = []
         array.withUnsafeBufferPointer { buffer in
             let span = unsafe Span(_unsafeElements: buffer)
-            var iterator = Swift::Span<Int>.Iterator(span: span)
+            var iterator = Sequence.Span.Iterator<Int>(span: span)
 
             let empty = iterator.isEmpty
             #expect(empty)

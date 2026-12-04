@@ -22,8 +22,6 @@ extension Sequence.Filter where Base: ~Copyable & ~Escapable {
 
 extension Sequence.Filter.Iterator where Base: ~Copyable & ~Escapable {
 
-    public typealias Element = Base.Element
-
     @inlinable
     public mutating func next() throws(Base.Iterator.Failure) -> Base.Element? {
         while let element = try _base.next() {

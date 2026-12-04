@@ -1,6 +1,3 @@
-public import Cardinal
-public import Carrier
-public import Iterator
 public import Sequence
 
 extension Sequence {

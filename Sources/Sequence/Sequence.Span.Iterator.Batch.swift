@@ -1,9 +1,34 @@
 public import Cardinal
 public import Carrier
-import Iterator
+public import Iterator
 public import Ordinal
 
-extension Swift::Span.Iterator.Batch {
+extension Sequence.Span.Iterator {
+
+    @safe
+    public struct Batch: ~Escapable, ~Copyable,
+        __IteratorChunkProtocol
+    {
+        @usableFromInline
+        let _span: Swift::Span<Element>
+
+        @usableFromInline
+        var _position: Ordinal
+
+        @usableFromInline
+        let _count: Cardinal
+
+        @inlinable
+        @_lifetime(copy span)
+        public init(span: Swift::Span<Element>) {
+            self._span = span
+            self._position = .zero
+            self._count = Cardinal(UInt(bitPattern: span.count))
+        }
+    }
+}
+
+extension Sequence.Span.Iterator.Batch {
 
     public typealias Failure = Never
 

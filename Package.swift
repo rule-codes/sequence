@@ -13,8 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Sequence", targets: ["Sequence"]),
-
-        .library(name: "Sequence Foundation Integration", targets: ["Sequence Foundation Integration"]),
         .library(name: "Sequence Test Support", targets: ["Sequence Test Support"]),
     ],
     traits: [
@@ -35,10 +33,6 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/property",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/index",
             branch: "main"
         ),
         .package(
@@ -87,22 +81,10 @@ let package = Package(
             ],
             path: "Sources/Sequence"
         ),
-
-        .target(
-            name: "Sequence Foundation Integration",
-            dependencies: [
-                .target(name: "Sequence")
-            ],
-            path: "Sources/Sequence Foundation Integration"
-        ),
         .target(
             name: "Sequence Test Support",
             dependencies: [
-                .target(name: "Sequence"),
-                .product(name: "Carrier", package: "carrier"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Index Test Support", package: "index"),
+                .target(name: "Sequence")
             ],
             path: "Tests/Support"
         ),
