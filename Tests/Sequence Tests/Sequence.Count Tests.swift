@@ -28,7 +28,7 @@ extension `Sequence Tests`.`Sequence counting reports the number of matching ele
     @Test
     func `count(where:) with no matches returns zero`() {
         let source = Sequence.Fixture.Source([1, 2, 3])
-        #expect(source.count { $0 > 100 } == Cardinal(0))
+        #expect(source.count { $0 > 100 } == Cardinal.zero)
     }
 
     @Test

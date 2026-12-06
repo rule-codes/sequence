@@ -27,7 +27,7 @@ extension Sequence.Difference.Changes.Iterator {
 
     @inlinable
     public mutating func next() -> Sequence.Difference.Change<Value>? {
-        guard _index.rawValue < _count.rawValue else { return nil }
+        guard _index < _count else { return nil }
         defer { _index = _index.successor.saturating() }
         return _storage[_index]
     }

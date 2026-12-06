@@ -1,3 +1,5 @@
+// swift-format-ignore-file: ReplaceForEachWithForLoop
+// These tests call the forEach of this package; a for-in loop would not reach it.
 import Either
 import Iterator
 import Sequence
@@ -31,8 +33,11 @@ extension FailingSequence {
     }
 }
 
-@Suite
-struct `Sequence Either Tests` {
+extension `Sequence.ForEach Tests` {
+    @Suite struct `Either failures` {}
+}
+
+extension `Sequence.ForEach Tests`.`Either failures` {
 
     @Test
     func `forEach visits every element`() throws {

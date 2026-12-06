@@ -82,11 +82,16 @@ extension Sequence.Fixture.Borrowing.Source {
 
 extension Sequence.Fixture.Borrowing {
 
-    public enum IteratorFailure: Swift::Error, Equatable {
+    public enum Failing {}
+}
+
+extension Sequence.Fixture.Borrowing.Failing {
+
+    public enum Failure: Swift::Error, Equatable {
         case failure
     }
 
-    public struct FailingSource<Element: Copyable>: Sequence.Borrowing.`Protocol` {
+    public struct Source<Element: Copyable>: Sequence.Borrowing.`Protocol` {
         @usableFromInline
         let _elements: [Element]
 
@@ -98,15 +103,9 @@ extension Sequence.Fixture.Borrowing {
             self._elements = elements
             self._failAt = failAt
         }
-
-        @inlinable
-        @_lifetime(borrow self)
-        public borrowing func makeIterator() -> FailingIterator<Element> {
-            FailingIterator(_elements.span, failAt: _failAt)
-        }
     }
 
-    public struct FailingIterator<Element: Copyable>: ~Escapable {
+    public struct Iterator<Element: Copyable>: ~Escapable {
         @usableFromInline
         let _span: Swift::Span<Element>
 
@@ -126,9 +125,18 @@ extension Sequence.Fixture.Borrowing {
     }
 }
 
-extension Sequence.Fixture.Borrowing.FailingIterator: Iterator::Iterator.Chunk.`Protocol` {
+extension Sequence.Fixture.Borrowing.Failing.Source {
 
-    public typealias Failure = Sequence.Fixture.Borrowing.IteratorFailure
+    @inlinable
+    @_lifetime(borrow self)
+    public borrowing func makeIterator() -> Sequence.Fixture.Borrowing.Failing.Iterator<Element> {
+        Sequence.Fixture.Borrowing.Failing.Iterator(_elements.span, failAt: _failAt)
+    }
+}
+
+extension Sequence.Fixture.Borrowing.Failing.Iterator: Iterator::Iterator.Chunk.`Protocol` {
+
+    public typealias Failure = Sequence.Fixture.Borrowing.Failing.Failure
 
     @inlinable
     @_lifetime(&self)
@@ -169,4 +177,10 @@ extension Sequence.Fixture.Drainable.Source {
             body(_elements.removeFirst())
         }
     }
+}
+
+extension Sequence.Fixture.Drainable.Source {
+
+    @inlinable
+    public var elements: [Element] { _elements }
 }

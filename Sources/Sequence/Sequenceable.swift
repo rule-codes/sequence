@@ -1,3 +1,4 @@
+public import Cardinal
 public import Iterator
 public import Property
 
@@ -65,5 +66,52 @@ extension Sequenceable where Self: ~Copyable {
             var accessor = Property<Sequence.Satisfies, Self>.Inout(&self)
             yield &accessor
         }
+    }
+}
+
+extension Sequenceable where Self: ~Copyable {
+
+    @inlinable
+    public var first: Property<Sequence.First, Self>.Inout {
+        mutating _read {
+            yield Property<Sequence.First, Self>.Inout(&self)
+        }
+        mutating _modify {
+            var accessor = Property<Sequence.First, Self>.Inout(&self)
+            yield &accessor
+        }
+    }
+}
+
+extension Sequenceable where Self: ~Copyable {
+
+    @_disfavoredOverload
+    @inlinable
+    public var forEach: Property<Sequence.ForEach, Self>.Inout {
+        mutating _read {
+            yield Property<Sequence.ForEach, Self>.Inout(&self)
+        }
+        mutating _modify {
+            var accessor = Property<Sequence.ForEach, Self>.Inout(&self)
+            yield &accessor
+        }
+    }
+}
+
+extension Sequenceable where Self: ~Copyable & ~Escapable {
+
+    @_lifetime(copy self)
+    @inlinable
+    public consuming func drop(first count: Cardinal) -> Sequence.Drop.First<Self, Element> {
+        Sequence.Drop.First(_base: self, _count: count)
+    }
+}
+
+extension Sequenceable where Self: ~Copyable & ~Escapable {
+
+    @_lifetime(copy self)
+    @inlinable
+    public consuming func prefix(first count: Cardinal) -> Sequence.Prefix.First<Self, Element> {
+        Sequence.Prefix.First(_base: self, _count: count)
     }
 }

@@ -79,7 +79,7 @@ extension Sequence.Difference {
         var y = m
         var steps: [Step] = []
 
-        (0..<trace.count).reversed().forEach { d in
+        for d in trace.indices.reversed() {
             let v = trace[d]
             let k = x - y
 

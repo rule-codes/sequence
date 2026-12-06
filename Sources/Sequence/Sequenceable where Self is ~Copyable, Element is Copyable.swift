@@ -6,10 +6,10 @@ extension Sequenceable where Self: ~Copyable, Element: Copyable {
     public consuming func count(
         where predicate: (borrowing Element) -> Bool
     ) throws(Iterator.Failure) -> Cardinal {
-        var count = Cardinal(0)
+        var count = Cardinal.zero
         var iterator = self.makeIterator()
         while let element = try iterator.next() {
-            if predicate(element) { count += Cardinal(1) }
+            if predicate(element) { count += Cardinal.one }
         }
         return count
     }

@@ -8,12 +8,6 @@ where Base: ~Copyable & ~Escapable, Element: ~Copyable & ~Escapable {
     public struct Iterator: ~Copyable, ~Escapable,
         Iterator::Iterator.`Protocol`<Base.Element, Base.Iterator.Failure>
     {
-        @_implements(Iterator::Iterator.`Protocol`,Element)
-        public typealias ScalarElement = Base.Element
-
-        @_implements(Iterator::Iterator.`Protocol`,Failure)
-        public typealias ScalarFailure = Base.Iterator.Failure
-
         @usableFromInline
         var _base: Base.Iterator
 
@@ -31,6 +25,12 @@ where Base: ~Copyable & ~Escapable, Element: ~Copyable & ~Escapable {
 
 extension Sequence.Drop.First.Iterator
 where Base: ~Copyable & ~Escapable, Base.Element: ~Copyable & ~Escapable {
+
+    @_implements(Iterator::Iterator.`Protocol`,Element)
+    public typealias ScalarElement = Base.Element
+
+    @_implements(Iterator::Iterator.`Protocol`,Failure)
+    public typealias ScalarFailure = Base.Iterator.Failure
 
     @_lifetime(&self)
     @inlinable

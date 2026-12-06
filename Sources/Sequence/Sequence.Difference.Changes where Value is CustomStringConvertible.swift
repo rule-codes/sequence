@@ -109,12 +109,3 @@ extension Sequence.Difference.Changes where Value: CustomStringConvertible {
         return hunks
     }
 }
-
-extension Sequence.Difference.Hunk.Side {
-
-    /// A side whose start follows unified diff: an empty side starts at the line
-    /// that precedes it, so an empty side at the top of the file starts at 0.
-    fileprivate static func unified(start: Ordinal, count: Cardinal) -> Self {
-        Self(start: count == .zero ? start.predecessor.saturating() : start, count: count)
-    }
-}

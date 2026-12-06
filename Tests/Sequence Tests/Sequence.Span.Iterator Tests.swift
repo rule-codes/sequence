@@ -71,7 +71,7 @@ extension `Sequence Tests`.`Span iterators preserve element order and exhaustion
 
             _ = iterator.next()
             rem = iterator.remaining
-            #expect(rem == Cardinal(0))
+            #expect(rem == Cardinal.zero)
         }
     }
 }
@@ -88,7 +88,7 @@ extension `Sequence Tests`.`Span iterators preserve element order and exhaustion
             #expect(empty)
 
             let rem = iterator.remaining
-            #expect(rem == Cardinal(0))
+            #expect(rem == Cardinal.zero)
 
             #expect(iterator.next() == nil)
         }

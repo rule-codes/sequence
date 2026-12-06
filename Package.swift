@@ -49,26 +49,6 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(
-            name: "Absorbed Sequence Cardinal Collect Tests",
-            dependencies: [
-                .target(name: "Sequence"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Ownership", package: "ownership"),
-                .product(name: "Property", package: "property"),
-            ],
-            path: "Tests/Absorbed Sequence Cardinal Collect Tests"
-        ),
-        .testTarget(
-            name: "Absorbed Cardinal Span Tests",
-            dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .target(name: "Sequence", condition: .when(traits: ["CardinalSpan"])),
-            ],
-            path: "Tests/Absorbed Cardinal Span Tests"
-        ),
         .target(
             name: "Sequence",
             dependencies: [
@@ -97,21 +77,11 @@ let package = Package(
                 .product(name: "Either", package: "either"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Property", package: "property"),
+                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Sequence Tests"
-        ),
-        .testTarget(
-            name: "Consolidated Sequence Property Tests",
-            dependencies: [
-                .product(name: "Tagged", package: "tagged"),
-
-                .target(name: "Sequence"),
-                .product(name: "Property", package: "property"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Ownership", package: "ownership"),
-            ],
-            path: "Tests/Consolidated swift-sequence-property"
         ),
     ],
     swiftLanguageModes: [.v6]

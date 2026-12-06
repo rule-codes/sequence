@@ -7,22 +7,19 @@
         @inlinable
         @_lifetime(copy self)
         public subscript(position: Ordinal) -> Element {
-            self[Int(clamping: position.rawValue)]
+            self[Int(clamping: Cardinal(position))]
         }
-    }
-
-    extension Swift::Span {
 
         @inlinable
         @_lifetime(copy self)
         public func extracting(first count: Cardinal) -> Self {
-            self.extracting(first: Int(clamping: count.rawValue))
+            self.extracting(first: Int(clamping: count))
         }
 
         @inlinable
         @_lifetime(copy self)
         public func extracting(droppingFirst count: Cardinal) -> Self {
-            self.extracting(droppingFirst: Int(clamping: count.rawValue))
+            self.extracting(droppingFirst: Int(clamping: count))
         }
     }
 #endif

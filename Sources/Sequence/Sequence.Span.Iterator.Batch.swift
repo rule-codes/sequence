@@ -34,13 +34,12 @@ extension Sequence.Span.Iterator.Batch {
 
     @inlinable
     public var isEmpty: Bool {
-        _position.rawValue >= _count.rawValue
+        _position >= _count
     }
 
     @inlinable
     public var remaining: Cardinal {
-        guard _position.rawValue < _count.rawValue else { return Cardinal(0) }
-        return Cardinal(_count.rawValue - _position.rawValue)
+        _count.subtract.saturating(Cardinal(_position))
     }
 
     @inlinable
@@ -49,14 +48,14 @@ extension Sequence.Span.Iterator.Batch {
         maximumCount: some Carrier.`Protocol`<Cardinal>
     ) -> Swift::Span<Element> {
         let take = min(maximumCount.underlying, remaining)
-        guard take > Cardinal(0) else { return _span.extracting(first: 0) }
+        guard take > .zero else { return _span.extracting(first: 0) }
 
         let result =
             _span
-            .extracting(droppingFirst: Cardinal(_position.rawValue))
+            .extracting(droppingFirst: Cardinal(_position))
             .extracting(first: take)
 
-        _position = Ordinal(_position.rawValue + take.rawValue)
+        _position += take
         return result
     }
 
@@ -64,7 +63,7 @@ extension Sequence.Span.Iterator.Batch {
     @_lifetime(self: immortal)
     public mutating func skip(by maximumCount: Cardinal) -> Cardinal {
         let skip = min(maximumCount, remaining)
-        _position = Ordinal(_position.rawValue + skip.rawValue)
+        _position += skip
         return skip
     }
 }

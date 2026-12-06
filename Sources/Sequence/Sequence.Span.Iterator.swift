@@ -34,13 +34,12 @@ extension Sequence.Span.Iterator {
 
     @inlinable
     public var isEmpty: Bool {
-        _position.rawValue >= _count.rawValue
+        _position >= _count
     }
 
     @inlinable
     public var remaining: Cardinal {
-        guard _position.rawValue < _count.rawValue else { return Cardinal(0) }
-        return Cardinal(_count.rawValue - _position.rawValue)
+        _count.subtract.saturating(Cardinal(_position))
     }
 
     @inlinable
@@ -49,29 +48,23 @@ extension Sequence.Span.Iterator {
         maximumCount: some Carrier.`Protocol`<Cardinal>
     ) -> Swift::Span<Element> {
         let take = min(maximumCount.underlying, remaining)
-        guard take > Cardinal(0) else { return _span.extracting(first: 0) }
+        guard take > .zero else { return _span.extracting(first: 0) }
 
         let result =
             _span
-            .extracting(droppingFirst: Cardinal(_position.rawValue))
+            .extracting(droppingFirst: Cardinal(_position))
             .extracting(first: take)
 
-        _position = Ordinal(_position.rawValue + take.rawValue)
+        _position += take
         return result
     }
 
     @inlinable
     @_lifetime(self: immortal)
     public mutating func next() -> Element? {
-        guard _position.rawValue < _count.rawValue else { return nil }
-        let element = _span[Int(_position.rawValue)]
-        _position = Ordinal(_position.rawValue + 1)
+        guard _position < _count else { return nil }
+        let element = _span[Int(bitPattern: _position)]
+        _position += Cardinal.one
         return element
     }
-}
-
-extension Swift::Span {
-
-    @available(*, deprecated, renamed: "Sequence.Span.Iterator")
-    public typealias Iterator = Sequence.Span.Iterator<Element>
 }

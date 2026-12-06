@@ -7,12 +7,6 @@ extension Sequence.Prefix.While where Base: ~Copyable & ~Escapable {
     public struct Iterator: ~Copyable, ~Escapable,
         Iterator::Iterator.`Protocol`<Base.Element, Base.Iterator.Failure>
     {
-        @_implements(Iterator::Iterator.`Protocol`,Element)
-        public typealias ScalarElement = Base.Element
-
-        @_implements(Iterator::Iterator.`Protocol`,Failure)
-        public typealias ScalarFailure = Base.Iterator.Failure
-
         @usableFromInline
         var _base: Base.Iterator
 
@@ -33,6 +27,12 @@ extension Sequence.Prefix.While where Base: ~Copyable & ~Escapable {
 }
 
 extension Sequence.Prefix.While.Iterator where Base: ~Copyable & ~Escapable {
+
+    @_implements(Iterator::Iterator.`Protocol`,Element)
+    public typealias ScalarElement = Base.Element
+
+    @_implements(Iterator::Iterator.`Protocol`,Failure)
+    public typealias ScalarFailure = Base.Iterator.Failure
 
     @inlinable
     public mutating func next() throws(Base.Iterator.Failure) -> Base.Element? {

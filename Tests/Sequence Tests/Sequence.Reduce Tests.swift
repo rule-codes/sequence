@@ -1,5 +1,8 @@
 import Cardinal
 import Either
+import Iterator
+import Ownership
+import Property
 import Sequence
 import Sequence_Test_Support
 import Testing
@@ -77,14 +80,14 @@ extension `Sequence.Reduce Tests`.`Sequence reductions preserve accumulated valu
 
     @Test
     func `borrowing reduce distinguishes iterator failure and stops`() {
-        let source = Sequence.Fixture.Borrowing.FailingSource(
+        let source = Sequence.Fixture.Borrowing.Failing.Source(
             [10, 20, 30],
             failAt: Cardinal(2)
         )
         var visited: [Int] = []
         var receivedIteratorFailure = false
 
-        do throws(Either<Never, Sequence.Fixture.Borrowing.IteratorFailure>) {
+        do throws(Either<Never, Sequence.Fixture.Borrowing.Failing.Failure>) {
             _ = try source.reduce(into: 0) { result, element in
                 visited.append(copy element)
                 result += element
@@ -99,14 +102,14 @@ extension `Sequence.Reduce Tests`.`Sequence reductions preserve accumulated valu
 
     @Test
     func `borrowing reduce distinguishes callback failure and short circuits`() {
-        let source = Sequence.Fixture.Borrowing.FailingSource(
+        let source = Sequence.Fixture.Borrowing.Failing.Source(
             [10, 20, 30],
             failAt: Cardinal(99)
         )
         var visited: [Int] = []
         var receivedCallbackFailure = false
 
-        do throws(Either<AccumulatorFailure, Sequence.Fixture.Borrowing.IteratorFailure>) {
+        do throws(Either<AccumulatorFailure, Sequence.Fixture.Borrowing.Failing.Failure>) {
             _ = try source.reduce(into: 0) {
                 (result: inout Int, element: borrowing Int) throws(AccumulatorFailure) in
                 visited.append(copy element)
@@ -119,5 +122,48 @@ extension `Sequence.Reduce Tests`.`Sequence reductions preserve accumulated valu
 
         #expect(receivedCallbackFailure)
         #expect(visited == [10, 20])
+    }
+}
+
+extension `Sequence.Reduce Tests` {
+    @Suite struct `Property accessor` {}
+}
+
+extension `Sequence.Reduce Tests`.`Property accessor` {
+    @Test
+    func `reduce into accumulates with mutable state`() {
+        var source = Sequence.Fixture.Source([1, 2, 3, 4, 5])
+        let sum = source.reduce.into(0) { $0 += $1 }
+        #expect(sum == 15)
+    }
+
+    @Test
+    func `reduce from accumulates with immutable folding`() {
+        var source = Sequence.Fixture.Source([1, 2, 3, 4, 5])
+        let product = source.reduce.from(1) { $0 * $1 }
+        #expect(product == 120)
+    }
+
+    @Test
+    func `reduce into builds collection`() {
+        var source = Sequence.Fixture.Source([1, 2, 3])
+        let strings = source.reduce.into([String]()) { $0.append(String($1)) }
+        #expect(strings == ["1", "2", "3"])
+    }
+}
+
+extension `Sequence.Reduce Tests`.`Property accessor` {
+    @Test
+    func `reduce into on empty sequence returns initial`() {
+        var source = Sequence.Fixture.Source<Int>([])
+        let result = source.reduce.into(42) { $0 += $1 }
+        #expect(result == 42)
+    }
+
+    @Test
+    func `reduce from on empty sequence returns initial`() {
+        var source = Sequence.Fixture.Source<Int>([])
+        let result = source.reduce.from(99) { $0 + $1 }
+        #expect(result == 99)
     }
 }

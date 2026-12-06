@@ -1,5 +1,8 @@
 import Cardinal
 import Either
+import Iterator
+import Ownership
+import Property
 import Sequence
 import Sequence_Test_Support
 import Testing
@@ -68,20 +71,20 @@ extension `Sequence.Contains Tests`.`Sequence containment finds matching element
 
 extension `Sequence.Contains Tests`.`Sequence containment finds matching elements and preserves typed failures`.`Borrowed containment distinguishes iterator and predicate failures` {
 
-    enum PredicateFailure: Swift::Error {
+    fileprivate enum PredicateFailure: Swift::Error {
         case stop
     }
 
     @Test
     func `borrowing contains distinguishes iterator failure`() {
-        let source = Sequence.Fixture.Borrowing.FailingSource(
+        let source = Sequence.Fixture.Borrowing.Failing.Source(
             [10, 20, 30],
-            failAt: Cardinal(1)
+            failAt: Cardinal.one
         )
         var visited: [Int] = []
         var receivedIteratorFailure = false
 
-        do throws(Either<Never, Sequence.Fixture.Borrowing.IteratorFailure>) {
+        do throws(Either<Never, Sequence.Fixture.Borrowing.Failing.Failure>) {
             _ = try source.contains { element in
                 visited.append(element)
                 return false
@@ -96,14 +99,14 @@ extension `Sequence.Contains Tests`.`Sequence containment finds matching element
 
     @Test
     func `borrowing contains distinguishes predicate failure`() {
-        let source = Sequence.Fixture.Borrowing.FailingSource(
+        let source = Sequence.Fixture.Borrowing.Failing.Source(
             [10, 20, 30],
             failAt: Cardinal(99)
         )
         var visited: [Int] = []
         var receivedPredicateFailure = false
 
-        do throws(Either<PredicateFailure, Sequence.Fixture.Borrowing.IteratorFailure>) {
+        do throws(Either<PredicateFailure, Sequence.Fixture.Borrowing.Failing.Failure>) {
             _ = try source.contains { element throws(PredicateFailure) in
                 visited.append(element)
                 if element == 20 { throw .stop }
@@ -119,13 +122,13 @@ extension `Sequence.Contains Tests`.`Sequence containment finds matching element
 
     @Test
     func `borrowing contains short circuits before a later iterator failure`() {
-        let source = Sequence.Fixture.Borrowing.FailingSource(
+        let source = Sequence.Fixture.Borrowing.Failing.Source(
             [10, 20, 30],
             failAt: Cardinal(2)
         )
         var visited: [Int] = []
 
-        do throws(Either<Never, Sequence.Fixture.Borrowing.IteratorFailure>) {
+        do throws(Either<Never, Sequence.Fixture.Borrowing.Failing.Failure>) {
             let result = try source.contains { element in
                 visited.append(element)
                 return element == 20
@@ -136,5 +139,42 @@ extension `Sequence.Contains Tests`.`Sequence containment finds matching element
         }
 
         #expect(visited == [10, 20])
+    }
+}
+
+extension `Sequence.Contains Tests` {
+    @Suite struct `Property accessor` {}
+}
+
+extension `Sequence.Contains Tests`.`Property accessor` {
+    @Test
+    func `contains returns true when element matches`() {
+        var source = Sequence.Fixture.Source([1, 2, 3, 4, 5])
+        #expect(source.contains { $0 == 3 })
+    }
+
+    @Test
+    func `contains returns false when no element matches`() {
+        var source = Sequence.Fixture.Source([1, 2, 3, 4, 5])
+        #expect(!source.contains { $0 == 10 })
+    }
+}
+
+extension `Sequence.Contains Tests`.`Property accessor` {
+    @Test
+    func `contains on empty sequence returns false`() {
+        var source = Sequence.Fixture.Source<Int>([])
+        #expect(!source.contains { _ in true })
+    }
+
+    @Test
+    func `contains short-circuits on first match`() {
+        var source = Sequence.Fixture.Source([1, 2, 3, 4, 5])
+        var count = 0
+        _ = source.contains {
+            count += 1
+            return $0 == 2
+        }
+        #expect(count == 2)
     }
 }

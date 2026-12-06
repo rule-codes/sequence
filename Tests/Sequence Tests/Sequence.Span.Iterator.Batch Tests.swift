@@ -82,7 +82,7 @@ extension `Sequence Tests`.`Span batch iterators preserve ordered batches and sk
 
             _ = iterator.next(maximumCount: Cardinal(2))
             rem = iterator.remaining
-            #expect(rem == Cardinal(0))
+            #expect(rem == Cardinal.zero)
         }
     }
 }
@@ -99,7 +99,7 @@ extension `Sequence Tests`.`Span batch iterators preserve ordered batches and sk
             #expect(empty)
 
             let rem = iterator.remaining
-            #expect(rem == Cardinal(0))
+            #expect(rem == Cardinal.zero)
 
             let count = iterator.next(maximumCount: Cardinal(5)).count
             #expect(count == 0)
