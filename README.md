@@ -1,6 +1,6 @@
 # sequence
 
-Use this package to iterate, search, fold and lazily transform sequences whose elements, iterators or the sequences themselves may be `~Copyable` or `~Escapable`, with typed failures. Conform a single-pass source to `Sequenceable`. Conform storage that can be walked repeatedly, by borrowing, as contiguous spans to `Sequence.Borrowing.Protocol`. Conform owned storage that hands its elements out by moving them to `Sequence.Drain.Protocol`. To compute an edit script or unified-diff hunks between two arrays, start from `Sequence.Difference`. The iterator protocols themselves live in swift-iterator. For multipass, index-based access, use swift-collection.
+Use this package to iterate, search, fold and lazily transform sequences whose elements, iterators or the sequences themselves may be `~Copyable` or `~Escapable`, with typed failures. Conform a single-pass source to `Sequenceable`. Conform storage that can be walked repeatedly, by borrowing, as contiguous spans to `Sequence.Borrowing.Protocol`. Conform owned storage that hands its elements out by moving them to `Sequence.Drain.Protocol`. To compute an edit script or unified-diff hunks between two arrays, start from `Sequence.Difference`. The iterator protocols themselves live in iterator. For multipass, index-based access, use collection.
 
 ## Laws
 
