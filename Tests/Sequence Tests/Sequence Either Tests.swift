@@ -1,5 +1,4 @@
 // swift-format-ignore-file: ReplaceForEachWithForLoop
-// These tests call the forEach of this package; a for-in loop would not reach it.
 import Either
 import Iterator
 import Sequence
