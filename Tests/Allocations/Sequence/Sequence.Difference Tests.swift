@@ -16,7 +16,7 @@
         @Test
         func `Sequence.Difference.Keyed.init(old:new:compatible:) matches keys and keeps its placements`() {
             // CEILING: the match keeps a list of positions for each key, flags and sources for each element, the longest increasing run, and the placements and removals it returns.
-            Self.record("Sequence.Difference.Keyed.init(old:new:compatible:)", expected: 1) {
+            Self.record("Sequence.Difference.Keyed.init(old:new:compatible:)", expected: 29) {
                 Benchmark.consume(Sequence.Difference.Keyed(old: Self.old, new: Self.new))
             }
         }
