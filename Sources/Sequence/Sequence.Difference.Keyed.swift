@@ -52,12 +52,16 @@ extension Sequence.Difference.Keyed {
             }
         }
         let stable = Sequence.Increasing.longest(sources)
+        var removed: [Ordinal] = []
+        for index in old.indices where !used[index] {
+            removed.append(Ordinal(UInt(index)))
+        }
         self.init(
             placements: new.indices.map { index in
                 guard let source = sources[index] else { return .inserted }
                 return stable[index] ? .kept(Ordinal(UInt(source))) : .moved(Ordinal(UInt(source)))
             },
-            removed: old.indices.filter { !used[$0] }.map { Ordinal(UInt($0)) }
+            removed: removed
         )
     }
 }
