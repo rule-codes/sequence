@@ -24,6 +24,7 @@ extension Sequence.Difference.Keyed {
         compatible: (Ordinal, Ordinal) -> Bool = { _, _ in true }
     ) {
         var keyed: [Key: [Int]] = [:]
+        keyed.reserveCapacity(old.count)
         var unkeyed: [Int] = []
         for index in old.indices.reversed() {
             if let key = old[index] {

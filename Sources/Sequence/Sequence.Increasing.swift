@@ -8,6 +8,7 @@ extension Sequence.Increasing {
     @inlinable
     public static func longest<Element: Comparable>(_ elements: [Element?]) -> [Bool] {
         var tails: [Int] = []
+        tails.reserveCapacity(elements.count)
         var previous = [Int](repeating: -1, count: elements.count)
         for index in elements.indices {
             guard let element = elements[index] else { continue }
