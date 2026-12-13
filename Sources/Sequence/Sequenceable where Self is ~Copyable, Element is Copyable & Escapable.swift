@@ -7,7 +7,7 @@ extension Sequenceable where Self: ~Copyable, Element: Copyable & Escapable {
         let hint = self.hint.count
         var iterator = self.makeIterator()
         var result: [Element] = []
-        result.reserveCapacity(hint)
+        result.reserve(minimum: hint)
         while let element = try iterator.next() {
             result.append(element)
         }
