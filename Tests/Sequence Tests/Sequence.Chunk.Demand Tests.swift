@@ -57,6 +57,7 @@ extension BorrowedDemandIterator {
     typealias Failure = SequenceDemandFailure
 
     mutating func next() throws(Failure) -> Int? {
+        let log = log
         log.scalarCalls += 1
         if fails { throw .unavailable }
         guard position < values.count else { return nil }
@@ -69,6 +70,7 @@ extension BorrowedDemandIterator {
         maximumCount: some Carrier.`Protocol`<Cardinal>
     ) throws(Failure) -> Swift::Span<Int> {
         let maximumCount = maximumCount.underlying
+        let log = log
         log.requests.append(maximumCount)
         guard maximumCount > .zero else { return Swift::Span<Int>() }
         if fails { throw .unavailable }
