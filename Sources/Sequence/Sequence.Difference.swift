@@ -26,24 +26,23 @@ extension Sequence.Difference {
         }
 
         let max = n + m
-        let size = 2 * max + 1
-        let offset = max
 
-        var v = [Int](repeating: 0, count: size)
-        v[1 + offset] = 0
-
-        var trace: [[Int]] = []
+        var trace: [Int] = []
+        trace.reserveCapacity(Swift.min((max + 1) * (max + 2) / 2, 64))
 
         var d = 0
         while d <= max {
-            trace.append(v)
+            let previous = d * (d - 1) / 2
 
-            for k in stride(from: -d, through: d, by: 2) {
-                var x: Int
-                if k == -d || (k != d && v[k - 1 + offset] < v[k + 1 + offset]) {
-                    x = v[k + 1 + offset]
-                } else {
-                    x = v[k - 1 + offset] + 1
+            for i in 0...d {
+                let k = 2 * i - d
+                var x = 0
+                if d > 0 {
+                    if i == 0 || (i != d && trace[previous + i - 1] < trace[previous + i]) {
+                        x = trace[previous + i]
+                    } else {
+                        x = trace[previous + i - 1] + 1
+                    }
                 }
 
                 var y = x - k
@@ -53,10 +52,10 @@ extension Sequence.Difference {
                     y += 1
                 }
 
-                v[k + offset] = x
+                trace.append(x)
 
                 if x >= n && y >= m {
-                    return backtrack(trace: trace, n: n, m: m, offset: offset)
+                    return backtrack(trace: trace, edits: d, n: n, m: m)
                 }
             }
             d += 1
@@ -70,28 +69,24 @@ extension Sequence.Difference {
 
     @inlinable
     package static func backtrack(
-        trace: [[Int]],
+        trace: [Int],
+        edits: Int,
         n: Int,
-        m: Int,
-        offset: Int
+        m: Int
     ) -> Steps {
         var x = n
         var y = m
         var steps: [Step] = []
+        steps.reserveCapacity(n + m)
 
-        for d in trace.indices.reversed() {
-            let v = trace[d]
+        for d in stride(from: edits, to: 0, by: -1) {
+            let previous = d * (d - 1) / 2
             let k = x - y
+            let i = (k + d) / 2
 
-            let prevK: Int
-            if k == -d || (k != d && v[k - 1 + offset] < v[k + 1 + offset]) {
-                prevK = k + 1
-            } else {
-                prevK = k - 1
-            }
-
-            let prevX = v[prevK + offset]
-            let prevY = prevX - prevK
+            let inserted = i == 0 || (i != d && trace[previous + i - 1] < trace[previous + i])
+            let prevX = trace[previous + (inserted ? i : i - 1)]
+            let prevY = prevX - (inserted ? k + 1 : k - 1)
 
             while x > prevX && y > prevY {
                 x -= 1
@@ -99,15 +94,19 @@ extension Sequence.Difference {
                 steps.append(.both)
             }
 
-            if d > 0 {
-                if x == prevX {
-                    y -= 1
-                    steps.append(.second)
-                } else {
-                    x -= 1
-                    steps.append(.first)
-                }
+            if x == prevX {
+                y -= 1
+                steps.append(.second)
+            } else {
+                x -= 1
+                steps.append(.first)
             }
+        }
+
+        while x > 0 && y > 0 {
+            x -= 1
+            y -= 1
+            steps.append(.both)
         }
 
         steps.reverse()

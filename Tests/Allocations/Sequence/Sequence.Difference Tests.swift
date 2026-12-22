@@ -20,5 +20,19 @@
                 Benchmark.consume(Sequence.Difference.Keyed(old: Self.old, new: Self.new))
             }
         }
+
+        @Test
+        func `Sequence.Difference.diff(oldCount:newCount:equals:) keeps its rows and returns its steps`() {
+            // CEILING: the search keeps one row of positions for each edit, in one array, and returns one step for each element.
+            Self.record("Sequence.Difference.diff(oldCount:newCount:equals:)", expected: 2) {
+                Benchmark.consume(Sequence.Difference.diff(oldCount: 6, newCount: 6) { Self.old[Int(bitPattern: $0)] == Self.new[Int(bitPattern: $1)] })
+            }
+        }
+
+        @Test
+        func `Sequence.Difference.diff(_:_:) returns its changes over the steps`() {
+            // CEILING: the rows and the steps of the search, and the changes the result holds.
+            Self.record("Sequence.Difference.diff(_:_:)", expected: 3) { Benchmark.consume(Sequence.Difference.diff(Self.old, Self.new)) }
+        }
     }
 #endif
