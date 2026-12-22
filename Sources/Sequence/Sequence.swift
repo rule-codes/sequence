@@ -19,3 +19,6 @@ extension Sequence {
         InnerSequence.Element: Copyable & Escapable,
         InnerSequence.Iterator: Escapable
 }
+
+extension Sequence: Swift.Equatable {}
+extension Sequence: Swift.Hashable {}

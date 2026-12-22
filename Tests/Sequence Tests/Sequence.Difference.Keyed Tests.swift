@@ -100,6 +100,12 @@ extension `Sequence.Increasing Tests`.`The longest increasing subsequence is fou
     }
 
     @Test
+    func `without a present element there is no member`() {
+        #expect(Sequence.Increasing.longest([Int?]()) == [])
+        #expect(Sequence.Increasing.longest([Int?.none, nil]) == [false, false])
+    }
+
+    @Test
     func `the result is as long as the longest increasing run`() {
         let members = Sequence.Increasing.longest([5, 1, 6, 2, 7, 3, 8, 4])
         #expect(members.filter { $0 }.count == 4)

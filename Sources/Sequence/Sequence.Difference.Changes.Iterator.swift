@@ -32,3 +32,7 @@ extension Sequence.Difference.Changes.Iterator {
         return _storage[_index]
     }
 }
+
+extension Sequence.Difference.Changes.Iterator: Swift.Sendable where Value: Swift.Sendable {}
+extension Sequence.Difference.Changes.Iterator: Swift.Equatable where Value: Swift.Equatable {}
+extension Sequence.Difference.Changes.Iterator: Swift.Hashable where Value: Swift.Hashable {}

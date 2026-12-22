@@ -67,3 +67,5 @@ extension Sequence.Span.Iterator.Batch {
         return skip
     }
 }
+
+extension Sequence.Span.Iterator.Batch: Swift.Sendable where Element: Swift.Sendable {}

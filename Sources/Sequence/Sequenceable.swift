@@ -20,10 +20,6 @@ extension Sequenceable where Self: ~Copyable {
         mutating _read {
             yield Property<Sequence.Contains, Self>.Inout(&self)
         }
-        mutating _modify {
-            var accessor = Property<Sequence.Contains, Self>.Inout(&self)
-            yield &accessor
-        }
     }
 }
 
@@ -33,10 +29,6 @@ extension Sequenceable where Self: ~Copyable {
     public var hint: Property<Sequence.Hint, Self>.Inout {
         mutating _read {
             yield Property<Sequence.Hint, Self>.Inout(&self)
-        }
-        mutating _modify {
-            var accessor = Property<Sequence.Hint, Self>.Inout(&self)
-            yield &accessor
         }
     }
 }
@@ -48,10 +40,6 @@ extension Sequenceable where Self: ~Copyable {
         mutating _read {
             yield Property<Sequence.Reduce, Self>.Inout(&self)
         }
-        mutating _modify {
-            var accessor = Property<Sequence.Reduce, Self>.Inout(&self)
-            yield &accessor
-        }
     }
 }
 
@@ -61,10 +49,6 @@ extension Sequenceable where Self: ~Copyable {
     public var satisfies: Property<Sequence.Satisfies, Self>.Inout {
         mutating _read {
             yield Property<Sequence.Satisfies, Self>.Inout(&self)
-        }
-        mutating _modify {
-            var accessor = Property<Sequence.Satisfies, Self>.Inout(&self)
-            yield &accessor
         }
     }
 }
@@ -76,10 +60,6 @@ extension Sequenceable where Self: ~Copyable {
         mutating _read {
             yield Property<Sequence.First, Self>.Inout(&self)
         }
-        mutating _modify {
-            var accessor = Property<Sequence.First, Self>.Inout(&self)
-            yield &accessor
-        }
     }
 }
 
@@ -90,10 +70,6 @@ extension Sequenceable where Self: ~Copyable {
     public var forEach: Property<Sequence.ForEach, Self>.Inout {
         mutating _read {
             yield Property<Sequence.ForEach, Self>.Inout(&self)
-        }
-        mutating _modify {
-            var accessor = Property<Sequence.ForEach, Self>.Inout(&self)
-            yield &accessor
         }
     }
 }

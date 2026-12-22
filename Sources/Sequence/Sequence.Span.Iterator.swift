@@ -68,3 +68,5 @@ extension Sequence.Span.Iterator {
         return element
     }
 }
+
+extension Sequence.Span.Iterator: Swift.Sendable where Element: Swift.Sendable {}

@@ -32,3 +32,7 @@ extension Sequence.Difference.Steps.Iterator {
         return _storage[_index]
     }
 }
+
+extension Sequence.Difference.Steps.Iterator: Swift.Sendable {}
+extension Sequence.Difference.Steps.Iterator: Swift.Equatable {}
+extension Sequence.Difference.Steps.Iterator: Swift.Hashable {}

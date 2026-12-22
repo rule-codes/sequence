@@ -38,21 +38,4 @@ extension Sequence.Map where Base: ~Copyable & ~Escapable, Base.Element: Copyabl
     ) -> Eager<Output> {
         Self.eager(consume _base, transform)
     }
-
-    @_lifetime(copy self)
-    @inlinable
-    public consuming func compact<Output>(
-        _ transform: @escaping (Base.Element) -> Output?
-    ) -> Compact<Output> {
-        Self.compact(consume _base, transform)
-    }
-
-    @_lifetime(copy self)
-    @inlinable
-    public consuming func flat<InnerSequence: Sequenceable>(
-        _ transform: @escaping (Base.Element) -> InnerSequence
-    ) -> Flat<InnerSequence>
-    where InnerSequence.Element: Copyable, InnerSequence.Iterator: Escapable {
-        Self.flat(consume _base, transform)
-    }
 }

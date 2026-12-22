@@ -39,3 +39,6 @@ extension Sequence.Difference.Changes {
         return (removed, inserted)
     }
 }
+
+extension Sequence.Difference.Changes: Swift.Equatable where Value: Swift.Equatable {}
+extension Sequence.Difference.Changes: Swift.Hashable where Value: Swift.Hashable {}
