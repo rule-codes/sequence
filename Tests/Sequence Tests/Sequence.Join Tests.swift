@@ -1,0 +1,55 @@
+import Sequence
+import Sequence_Test_Support
+import Testing
+
+@Suite
+struct `Sequence.Join Tests` {
+    static let cases: [[[Int]]] = [
+        [], [[]], [[], []], [[1]], [[1, 2], [3]], [[], [1], []], [[1], [], [], [2, 3]],
+    ]
+
+    static func eagerly(_ base: [[Int]], _ separator: ([Int], [Int]) -> [Int]) -> [Int] {
+        var result: [Int] = []
+        for (position, segment) in base.enumerated() {
+            if position > 0 {
+                result += separator(base[position - 1], segment)
+            }
+            result += segment
+        }
+        return result
+    }
+
+    @Test(arguments: cases)
+    func `an element separator matches the array built eagerly`(base: [[Int]]) {
+        let expected = Self.eagerly(base) { _, _ in [0] }
+        `Sequence Tests`.expectBidirectional(base.joined(by: 0), equals: expected)
+    }
+
+    @Test(arguments: cases, [[], [0], [8, 9]])
+    func `a sequence separator matches the array built eagerly`(
+        base: [[Int]],
+        separator: [Int]
+    ) {
+        let expected = Self.eagerly(base) { _, _ in separator }
+        `Sequence Tests`.expectBidirectional(base.joined(by: separator), equals: expected)
+    }
+
+    @Test(arguments: cases)
+    func `a computed separator sees both neighbours`(base: [[Int]]) {
+        let separator = { (left: [Int], right: [Int]) in
+            Array(repeating: 10 * left.count + right.count, count: left.count % 2)
+        }
+        let expected = Self.eagerly(base, separator)
+        `Sequence Tests`.expectBidirectional(base.joined(by: separator), equals: expected)
+    }
+
+    @Test
+    func `single-pass bases are each passed once`() {
+        let segments = [
+            `Sequence Tests`.once([1, 2]),
+            `Sequence Tests`.once([3]),
+        ]
+        let view = `Sequence Tests`.once(segments).joined(by: 0)
+        #expect(Array(view) == [1, 2, 0, 3])
+    }
+}

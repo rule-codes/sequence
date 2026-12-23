@@ -1,0 +1,69 @@
+import Testing
+
+extension `Sequence Tests` {
+    static func once<Element>(_ elements: [Element]) -> AnySequence<Element> {
+        var iterator = elements.makeIterator()
+        let shared = AnyIterator { iterator.next() }
+        return AnySequence { shared }
+    }
+
+    static func expectForward<View: Swift::Collection>(
+        _ view: View,
+        equals expected: [View.Element]
+    ) where View.Element: Equatable {
+        #expect(Array(view) == expected)
+        var walked: [View.Element] = []
+        var index = view.startIndex
+        while index != view.endIndex {
+            walked.append(view[index])
+            view.formIndex(after: &index)
+        }
+        #expect(walked == expected)
+        #expect(view.count == expected.count)
+        let indices = Array(view.indices) + [view.endIndex]
+        for (from, start) in indices.enumerated() {
+            for (to, end) in indices.enumerated() where from <= to {
+                #expect(view.distance(from: start, to: end) == to - from)
+                #expect(view.index(start, offsetBy: to - from) == end)
+                #expect((start < end) == (from < to))
+            }
+        }
+    }
+
+    static func expectBidirectional<View: Swift::BidirectionalCollection>(
+        _ view: View,
+        equals expected: [View.Element]
+    ) where View.Element: Equatable {
+        expectForward(view, equals: expected)
+        #expect(Array(view.reversed()) == expected.reversed())
+        let indices = Array(view.indices) + [view.endIndex]
+        for (from, start) in indices.enumerated() {
+            for (to, end) in indices.enumerated() where from >= to {
+                #expect(view.distance(from: start, to: end) == to - from)
+                #expect(view.index(start, offsetBy: to - from) == end)
+            }
+        }
+    }
+
+    static func expectRandomAccess<View: Swift::RandomAccessCollection>(
+        _ view: View,
+        equals expected: [View.Element]
+    ) where View.Element: Equatable {
+        expectBidirectional(view, equals: expected)
+        let indices = Array(view.indices) + [view.endIndex]
+        for (from, start) in indices.enumerated() {
+            for (limit, bound) in indices.enumerated() {
+                for offset in -from...(expected.count - from) {
+                    let passes =
+                        offset > 0
+                        ? limit >= from && limit < from + offset
+                        : limit <= from && limit > from + offset
+                    #expect(
+                        view.index(start, offsetBy: offset, limitedBy: bound)
+                            == (passes ? nil : indices[from + offset])
+                    )
+                }
+            }
+        }
+    }
+}
