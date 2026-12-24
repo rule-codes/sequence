@@ -32,6 +32,12 @@ extension `Sequence Tests`.`Sequence mapping transforms elements while preservin
     }
 
     @Test
+    func `a conforming type's own map wins where nothing states the result type`() {
+        let result = Mapped(values: [1, 2, 3]).map { $0 * 2 }
+        #expect(result.values == [2, 4, 6])
+    }
+
+    @Test
     func `identity map preserves elements`() {
         let source = Sequence.Fixture.Source([10, 20, 30])
         let result = source.map { $0 }.collect()
@@ -52,5 +58,20 @@ extension `Sequence Tests`.`Sequence mapping transforms elements while preservin
         let source = Sequence.Fixture.Source([42])
         let result = source.map { $0 + 1 }.collect()
         #expect(result == [43])
+    }
+}
+
+private struct Mapped: Sequenceable {
+    var values: [Int]
+
+    consuming func makeIterator() -> Sequence.Fixture.Source<Int>.Iterator {
+        Sequence.Fixture.Source(values).makeIterator()
+    }
+
+    func map(_ transform: (Int) -> Int) -> Self {
+        var result: [Int] = []
+        result.reserveCapacity(values.count)
+        for value in values { result.append(transform(value)) }
+        return Self(values: result)
     }
 }
