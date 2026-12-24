@@ -10,7 +10,7 @@ extension Sequence.Split {
         let omission: Sequence.Omission
 
         @usableFromInline
-        let separates: (Base.Element) -> Bool
+        let separation: Separation
 
         @usableFromInline
         var finished: Bool
@@ -20,12 +20,12 @@ extension Sequence.Split {
             base: Base.Iterator,
             limit: Int,
             omission: Sequence.Omission,
-            separates: @escaping (Base.Element) -> Bool
+            separation: Separation
         ) {
             self.base = base
             self.remaining = limit
             self.omission = omission
-            self.separates = separates
+            self.separation = separation
             self.finished = false
         }
     }
@@ -37,7 +37,7 @@ extension Sequence.Split.Iterator: Swift::IteratorProtocol {
         guard !finished else { return nil }
         var piece: [Base.Element] = []
         while let element = base.next() {
-            guard remaining > .zero, separates(element) else {
+            guard remaining > .zero, separation.separates(element) else {
                 piece.append(element)
                 continue
             }

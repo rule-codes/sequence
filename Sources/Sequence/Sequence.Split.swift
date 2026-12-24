@@ -12,7 +12,7 @@ extension Sequence {
         let omission: Sequence.Omission
 
         @usableFromInline
-        let separates: (Base.Element) -> Bool
+        let separation: Separation
 
         @inlinable
         public init(
@@ -21,10 +21,15 @@ extension Sequence {
             omitting omission: Sequence.Omission = .nothing,
             where separates: @escaping (Base.Element) -> Bool
         ) {
+            self.init(base: base, limit: limit, omitting: omission, separation: .predicate(separates))
+        }
+
+        @inlinable
+        package init(base: Base, limit: Cardinal?, omitting omission: Sequence.Omission, separation: Separation) {
             self.base = base
             self.limit = limit.map { Int(clamping: $0) } ?? .max
             self.omission = omission
-            self.separates = separates
+            self.separation = separation
         }
     }
 }
@@ -37,13 +42,13 @@ extension Sequence.Split where Base.Element: Swift::Equatable {
         limit: Cardinal? = nil,
         omitting omission: Sequence.Omission = .nothing
     ) {
-        self.init(base: base, limit: limit, omitting: omission, where: { $0 == separator })
+        self.init(base: base, limit: limit, omitting: omission, separation: .element(separator) { $0 == $1 })
     }
 }
 
 extension Sequence.Split: Swift::Sequence {
     @inlinable
     public func makeIterator() -> Iterator {
-        Iterator(base: base.makeIterator(), limit: limit, omission: omission, separates: separates)
+        Iterator(base: base.makeIterator(), limit: limit, omission: omission, separation: separation)
     }
 }

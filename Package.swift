@@ -58,6 +58,7 @@ let package = Package(
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Either", package: "either"),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Ownership", package: "ownership"),
             ],
             path: "Sources/Sequence"
         ),
