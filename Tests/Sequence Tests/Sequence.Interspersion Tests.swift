@@ -9,12 +9,17 @@ struct `Sequence.Interspersion Tests` {
     @Test(arguments: cases)
     func `a collection behaves as the array built eagerly`(base: [Int]) {
         let expected = Array(base.flatMap { [0, $0] }.dropFirst())
-        `Sequence Tests`.expectRandomAccess(base.interspersed(with: 0), equals: expected)
+        `Sequence Tests`.expectRandomAccess(Sequence.Interspersion(base: base, separator: 0), equals: expected)
+    }
+
+    @Test(arguments: cases)
+    func `each position is its own key`(base: [Int]) {
+        `Sequence Tests`.expectHashable(Sequence.Interspersion(base: base, separator: 0))
     }
 
     @Test
     func `a single-pass base is passed once`() {
-        let view = `Sequence Tests`.once([1, 2, 3]).interspersed(with: 0)
+        let view = Sequence.Interspersion(base: `Sequence Tests`.once([1, 2, 3]), separator: 0)
         #expect(Array(view) == [1, 0, 2, 0, 3])
     }
 }

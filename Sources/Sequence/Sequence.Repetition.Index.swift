@@ -29,3 +29,5 @@ extension Sequence.Repetition.Index {
 }
 
 extension Sequence.Repetition.Index: Swift::Sendable where Base.Index: Swift::Sendable {}
+
+extension Sequence.Repetition.Index: Swift::Hashable where Base.Index: Swift::Hashable {}

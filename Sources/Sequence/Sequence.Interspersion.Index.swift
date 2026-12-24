@@ -31,3 +31,6 @@ extension Sequence.Interspersion.Index where Base: Swift::Collection {
 
 extension Sequence.Interspersion.Index: Swift::Sendable
 where Base: Swift::Collection, Base.Index: Swift::Sendable {}
+
+extension Sequence.Interspersion.Index: Swift::Hashable
+where Base: Swift::Collection, Base.Index: Swift::Hashable {}

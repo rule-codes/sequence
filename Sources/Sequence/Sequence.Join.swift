@@ -9,13 +9,26 @@ extension Sequence {
         let _separator: (Base.Element, Base.Element) -> Separator
 
         @inlinable
-        package init(
-            _base: Base,
-            _separator: @escaping (Base.Element, Base.Element) -> Separator
+        public init(
+            base: Base,
+            separator: @escaping (Base.Element, Base.Element) -> Separator
         ) {
-            self._base = _base
-            self._separator = _separator
+            self._base = base
+            self._separator = separator
         }
+
+        @inlinable
+        public init(base: Base, separator: Separator) {
+            self.init(base: base, separator: { _, _ in separator })
+        }
+    }
+}
+
+extension Sequence.Join where Separator == Swift::CollectionOfOne<Base.Element.Element> {
+
+    @inlinable
+    public init(base: Base, separator: Base.Element.Element) {
+        self.init(base: base, separator: Swift::CollectionOfOne(separator))
     }
 }
 

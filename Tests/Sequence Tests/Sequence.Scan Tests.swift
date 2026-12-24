@@ -5,29 +5,78 @@ import Testing
 struct `Sequence.Scan Tests` {
     static let cases: [[Int]] = [[], [4], [1, 2, 3, 4], [5, -5, 0, 7, 7]]
 
-    static func combine(_ result: Int, _ element: Int) -> Int { result &* 3 &+ element }
+    static func step(_ result: inout Int, _ element: Int) { result = result &* 3 &+ element }
+
+    static func seeded(_ base: [Int]) -> [Int] {
+        var expected = [2]
+        for element in base { expected.append((expected.last ?? 2) &* 3 &+ element) }
+        return expected
+    }
+
+    static func unseeded(_ base: [Int]) -> [Int] {
+        var expected: [Int] = []
+        for element in base { expected.append(expected.last.map { $0 &* 3 &+ element } ?? element) }
+        return expected
+    }
 
     @Test(arguments: cases)
     func `a seeded scan matches the array built eagerly`(base: [Int]) {
-        var expected = [2]
-        for element in base { expected.append(Self.combine(expected.last ?? 2, element)) }
-        #expect(Array(base.scanned(from: 2, by: Self.combine)) == expected)
-        #expect(Array(`Sequence Tests`.once(base).scanned(from: 2, by: Self.combine)) == expected)
+        let view = Sequence.Scan(base: base, initial: 2, step: Self.step)
+        `Sequence Tests`.expectForward(view, equals: Self.seeded(base))
+        `Sequence Tests`.expectHashable(view)
+        let once = Sequence.Scan(base: `Sequence Tests`.once(base), initial: 2, step: Self.step)
+        #expect(Array(once) == Self.seeded(base))
     }
 
     @Test(arguments: cases)
     func `an unseeded scan matches the array built eagerly`(base: [Int]) {
-        var expected: [Int] = []
-        for element in base { expected.append(expected.last.map { Self.combine($0, element) } ?? element) }
-        #expect(Array(base.scanned(by: Self.combine)) == expected)
-        #expect(Array(`Sequence Tests`.once(base).scanned(by: Self.combine)) == expected)
+        let view = Sequence.Scan(base: base, step: Self.step)
+        `Sequence Tests`.expectForward(view, equals: Self.unseeded(base))
+        `Sequence Tests`.expectHashable(view)
+        let once = Sequence.Scan(base: `Sequence Tests`.once(base), step: Self.step)
+        #expect(Array(once) == Self.unseeded(base))
     }
 
     @Test
     func `the result may have another type than the elements, and be optional`() {
-        #expect(Array([1, 2].scanned(from: "") { $0 + String($1) }) == ["", "1", "12"])
+        let text = Sequence.Scan(base: [1, 2], initial: "") { $0 += String($1) }
+        `Sequence Tests`.expectForward(text, equals: ["", "1", "12"])
         let start: Int? = nil
-        #expect(Array([1, 2].scanned(from: start) { ($0 ?? 0) + $1 }) == [nil, 1, 3])
+        let optional = Sequence.Scan(base: [1, 2], initial: start) { $0 = ($0 ?? 0) + $1 }
+        `Sequence Tests`.expectForward(optional, equals: [nil, 1, 3])
+    }
+
+    @Test
+    func `reading a position does not fold again`() {
+        var steps = 0
+        let view = Sequence.Scan(base: [1, 2, 3], initial: 0) {
+            steps += 1
+            $0 += $1
+        }
+        let last = view.index(view.startIndex, offsetBy: 3)
+        #expect(steps == 3)
+        #expect(view[last] == 6)
+        #expect(view[last] == 6)
+        #expect(steps == 3)
+    }
+
+    @Test
+    func `the running value is changed in place`() {
+        final class Storage {}
+        var copies = 0
+        let view = Sequence.Scan(base: [1, 2, 3], initial: Storage()) { storage, _ in
+            if !isKnownUniquelyReferenced(&storage) {
+                copies += 1
+                storage = Storage()
+            }
+        }
+        var iterator = view.makeIterator()
+        while iterator.next() != nil {}
+        #expect(copies == 1)
+        copies = 0
+        var index = view.startIndex
+        while index != view.endIndex { view.formIndex(after: &index) }
+        #expect(copies == 1)
     }
 
     @Test
@@ -39,10 +88,10 @@ struct `Sequence.Scan Tests` {
                 return read
             }
         }
-        #expect(Array(base.scanned(from: 0, by: +).prefix(4)) == [0, 1, 3, 6])
+        #expect(Array(Sequence.Scan(base: base, initial: 0, step: +=).prefix(4)) == [0, 1, 3, 6])
         #expect(read == 3)
         read = 0
-        #expect(Array(base.scanned(by: +).prefix(3)) == [1, 3, 6])
+        #expect(Array(Sequence.Scan(base: base, step: +=).prefix(3)) == [1, 3, 6])
         #expect(read == 3)
     }
 }

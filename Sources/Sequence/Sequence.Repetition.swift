@@ -1,3 +1,5 @@
+public import Cardinal
+
 extension Sequence {
 
     public struct Repetition<Base: Swift::Collection> {
@@ -8,9 +10,9 @@ extension Sequence {
         let _count: Int
 
         @inlinable
-        package init(_base: Base, _count: Int) {
-            self._base = _base
-            self._count = _count
+        public init(base: Base, count: Cardinal) {
+            self._base = base
+            self._count = Int(clamping: count)
         }
     }
 }

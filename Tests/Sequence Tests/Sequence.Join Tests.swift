@@ -22,7 +22,7 @@ struct `Sequence.Join Tests` {
     @Test(arguments: cases)
     func `an element separator matches the array built eagerly`(base: [[Int]]) {
         let expected = Self.eagerly(base) { _, _ in [0] }
-        `Sequence Tests`.expectBidirectional(base.joined(by: 0), equals: expected)
+        `Sequence Tests`.expectBidirectional(Sequence.Join(base: base, separator: 0), equals: expected)
     }
 
     @Test(arguments: cases, [[], [0], [8, 9]])
@@ -31,7 +31,7 @@ struct `Sequence.Join Tests` {
         separator: [Int]
     ) {
         let expected = Self.eagerly(base) { _, _ in separator }
-        `Sequence Tests`.expectBidirectional(base.joined(by: separator), equals: expected)
+        `Sequence Tests`.expectBidirectional(Sequence.Join(base: base, separator: separator), equals: expected)
     }
 
     @Test(arguments: cases)
@@ -40,7 +40,7 @@ struct `Sequence.Join Tests` {
             Array(repeating: 10 * left.count + right.count, count: left.count % 2)
         }
         let expected = Self.eagerly(base, separator)
-        `Sequence Tests`.expectBidirectional(base.joined(by: separator), equals: expected)
+        `Sequence Tests`.expectBidirectional(Sequence.Join(base: base, separator: separator), equals: expected)
     }
 
     @Test
@@ -49,7 +49,7 @@ struct `Sequence.Join Tests` {
             `Sequence Tests`.once([1, 2]),
             `Sequence Tests`.once([3]),
         ]
-        let view = `Sequence Tests`.once(segments).joined(by: 0)
+        let view = Sequence.Join(base: `Sequence Tests`.once(segments), separator: 0)
         #expect(Array(view) == [1, 2, 0, 3])
     }
 }

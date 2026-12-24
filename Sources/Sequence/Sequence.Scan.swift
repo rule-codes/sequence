@@ -5,26 +5,31 @@ extension Sequence {
         let _base: Base
 
         @usableFromInline
-        let _initial: Output?
+        let _start: Start
 
         @usableFromInline
-        let _seed: (Base.Element) -> Output
-
-        @usableFromInline
-        let _combine: (Output, Base.Element) -> Output
+        let _step: (inout Output, Base.Element) -> Void
 
         @inlinable
-        package init(
-            _base: Base,
-            _initial: Output?,
-            _seed: @escaping (Base.Element) -> Output,
-            _combine: @escaping (Output, Base.Element) -> Output
+        public init(
+            base: Base,
+            initial: Output,
+            step: @escaping (inout Output, Base.Element) -> Void
         ) {
-            self._base = _base
-            self._initial = _initial
-            self._seed = _seed
-            self._combine = _combine
+            self._base = base
+            self._start = .value(initial)
+            self._step = step
         }
+    }
+}
+
+extension Sequence.Scan where Output == Base.Element {
+
+    @inlinable
+    public init(base: Base, step: @escaping (inout Output, Base.Element) -> Void) {
+        self._base = base
+        self._start = .element { $0 }
+        self._step = step
     }
 }
 
@@ -34,6 +39,6 @@ extension Sequence.Scan: Swift::Sequence {
 
     @inlinable
     public func makeIterator() -> Iterator {
-        Iterator(_base: _base.makeIterator(), _initial: _initial, _seed: _seed, _combine: _combine)
+        Iterator(_base: _base.makeIterator(), _start: _start, _step: _step)
     }
 }

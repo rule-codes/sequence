@@ -30,6 +30,15 @@ extension `Sequence Tests` {
         }
     }
 
+    static func expectHashable<View: Swift::Collection>(_ view: View) where View.Index: Hashable {
+        let indices = Array(view.indices) + [view.endIndex]
+        #expect(Set(indices).count == indices.count)
+        for (offset, index) in indices.enumerated() {
+            let reached = view.index(view.startIndex, offsetBy: offset)
+            #expect(index.hashValue == reached.hashValue)
+        }
+    }
+
     static func expectBidirectional<View: Swift::BidirectionalCollection>(
         _ view: View,
         equals expected: [View.Element]

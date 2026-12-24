@@ -27,3 +27,11 @@ where
     First.Index: Swift::Sendable,
     Second.Index: Swift::Sendable
 {}
+
+extension Sequence.Concatenation.Index: Swift::Hashable
+where
+    First: Swift::Collection,
+    Second: Swift::Collection,
+    First.Index: Swift::Hashable,
+    Second.Index: Swift::Hashable
+{}

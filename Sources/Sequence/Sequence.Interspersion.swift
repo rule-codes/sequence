@@ -8,9 +8,9 @@ extension Sequence {
         let _separator: Base.Element
 
         @inlinable
-        package init(_base: Base, _separator: Base.Element) {
-            self._base = _base
-            self._separator = _separator
+        public init(base: Base, separator: Base.Element) {
+            self._base = base
+            self._separator = separator
         }
     }
 }

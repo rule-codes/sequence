@@ -5,29 +5,24 @@ extension Sequence.Scan {
         var _base: Base.Iterator
 
         @usableFromInline
-        var _initial: Output?
+        var _start: Start?
 
         @usableFromInline
-        let _seed: (Base.Element) -> Output
+        let _step: (inout Output, Base.Element) -> Void
 
         @usableFromInline
-        let _combine: (Output, Base.Element) -> Output
-
-        @usableFromInline
-        var _previous: Output?
+        var _result: Output?
 
         @inlinable
         package init(
             _base: Base.Iterator,
-            _initial: Output?,
-            _seed: @escaping (Base.Element) -> Output,
-            _combine: @escaping (Output, Base.Element) -> Output
+            _start: Start,
+            _step: @escaping (inout Output, Base.Element) -> Void
         ) {
             self._base = _base
-            self._initial = _initial
-            self._seed = _seed
-            self._combine = _combine
-            self._previous = nil
+            self._start = _start
+            self._step = _step
+            self._result = nil
         }
     }
 }
@@ -36,19 +31,18 @@ extension Sequence.Scan.Iterator {
 
     @inlinable
     public mutating func next() -> Output? {
-        if let initial = _initial {
-            _initial = nil
-            _previous = initial
-            return initial
+        switch _start.take() {
+        case .value(let initial):
+            _result = .some(initial)
+
+        case .element(let seed):
+            _result = _base.next().map(seed)
+
+        case nil:
+            guard var result = _result.take(), let element = _base.next() else { return nil }
+            _step(&result, element)
+            _result = .some(result)
         }
-        guard let element = _base.next() else { return nil }
-        let result =
-            if let previous = _previous {
-                _combine(previous, element)
-            } else {
-                _seed(element)
-            }
-        _previous = result
-        return result
+        return _result
     }
 }

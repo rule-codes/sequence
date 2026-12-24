@@ -8,10 +8,18 @@ extension Sequence {
         let _subject: (Base.Element) -> Subject
 
         @inlinable
-        package init(_base: Base, _subject: @escaping (Base.Element) -> Subject) {
-            self._base = _base
-            self._subject = _subject
+        public init(base: Base, subject: @escaping (Base.Element) -> Subject) {
+            self._base = base
+            self._subject = subject
         }
+    }
+}
+
+extension Sequence.Unique where Subject == Base.Element {
+
+    @inlinable
+    public init(base: Base) {
+        self.init(base: base, subject: { $0 })
     }
 }
 

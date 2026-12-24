@@ -9,9 +9,9 @@ extension Sequence {
         let _second: Second
 
         @inlinable
-        package init(_first: First, _second: Second) {
-            self._first = _first
-            self._second = _second
+        public init(first: First, second: Second) {
+            self._first = first
+            self._second = second
         }
     }
 }
