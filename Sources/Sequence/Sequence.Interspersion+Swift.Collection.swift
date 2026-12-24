@@ -54,6 +54,7 @@ extension Sequence.Interspersion: Swift::Collection where Base: Swift::Collectio
         guard distance < 0 ? limit <= position : limit >= position else {
             return index(position, offsetBy: distance)
         }
+        guard !_base.isEmpty else { return nil }
         let target = _adjustment(position) + distance
         let isOdd = !target.isMultiple(of: 2)
         guard

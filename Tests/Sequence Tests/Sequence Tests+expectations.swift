@@ -41,7 +41,7 @@ extension `Sequence Tests` {
                         offset > 0
                         ? limit >= from && limit < from + offset
                         : limit <= from && limit > from + offset
-                    guard passes || from + offset <= count else { continue }
+                    guard passes || (0...count).contains(from + offset) else { continue }
                     #expect(
                         view.index(start, offsetBy: offset, limitedBy: bound)
                             == (passes ? nil : indices[from + offset])
@@ -84,7 +84,7 @@ extension `Sequence Tests` {
                 #expect(view.index(start, offsetBy: to - from) == end)
             }
         }
-        expectLimited(view, from: { -$0 })
+        expectLimited(view, from: { -$0 - 1 })
     }
 
     static func expectRandomAccess<View: Swift::RandomAccessCollection>(
