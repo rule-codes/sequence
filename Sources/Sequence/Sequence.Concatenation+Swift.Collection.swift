@@ -76,6 +76,36 @@ where First: Swift::Collection, Second: Swift::Collection {
             return .first(_first.index(_first.endIndex, offsetBy: remaining))
         }
     }
+
+    @inlinable
+    public func index(_ position: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
+        guard distance < 0 ? limit <= position : limit >= position else {
+            return index(position, offsetBy: distance)
+        }
+        switch (position, limit) {
+        case (.first(let index), .first(let limit)):
+            return _first.index(index, offsetBy: distance, limitedBy: limit).map(Index.first)
+
+        case (.second(let index), .second(let limit)):
+            return _second.index(index, offsetBy: distance, limitedBy: limit).map(Index.second)
+
+        case (.first(let index), .second(let limit)):
+            if let moved = _first.index(index, offsetBy: distance, limitedBy: _first.endIndex),
+                moved != _first.endIndex
+            {
+                return .first(moved)
+            }
+            let remaining = distance - _first.distance(from: index, to: _first.endIndex)
+            return _second.index(_second.startIndex, offsetBy: remaining, limitedBy: limit).map(Index.second)
+
+        case (.second(let index), .first(let limit)):
+            if let moved = _second.index(index, offsetBy: distance, limitedBy: _second.startIndex) {
+                return .second(moved)
+            }
+            let remaining = distance + _second.distance(from: _second.startIndex, to: index)
+            return _first.index(_first.endIndex, offsetBy: remaining, limitedBy: limit).map(Index.first)
+        }
+    }
 }
 
 extension Sequence.Concatenation: Swift::BidirectionalCollection
@@ -98,10 +128,4 @@ where First: Swift::BidirectionalCollection, Second: Swift::BidirectionalCollect
 }
 
 extension Sequence.Concatenation: Swift::RandomAccessCollection
-where First: Swift::RandomAccessCollection, Second: Swift::RandomAccessCollection {
-
-    @inlinable
-    public func index(_ position: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
-        _index(position, constantTimeOffsetBy: distance, limitedBy: limit)
-    }
-}
+where First: Swift::RandomAccessCollection, Second: Swift::RandomAccessCollection {}

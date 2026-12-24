@@ -47,6 +47,26 @@ extension Sequence.Interspersion: Swift::Collection where Base: Swift::Collectio
         )
         return Index(_position: moved, _isSeparator: isOdd && moved != _base.endIndex)
     }
+
+    @inlinable
+    public func index(_ position: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
+        guard distance != 0 else { return position }
+        guard distance < 0 ? limit <= position : limit >= position else {
+            return index(position, offsetBy: distance)
+        }
+        let target = _adjustment(position) + distance
+        let isOdd = !target.isMultiple(of: 2)
+        guard
+            let moved = _base.index(
+                position._position,
+                offsetBy: (target + (isOdd ? 1 : 0)) / 2,
+                limitedBy: limit._position
+            ),
+            isOdd || moved != _base.endIndex
+        else { return nil }
+        let result = Index(_position: moved, _isSeparator: isOdd && moved != _base.endIndex)
+        return (distance < 0 ? result < limit : result > limit) ? nil : result
+    }
 }
 
 extension Sequence.Interspersion: Swift::BidirectionalCollection
@@ -63,10 +83,4 @@ where Base: Swift::BidirectionalCollection {
 }
 
 extension Sequence.Interspersion: Swift::RandomAccessCollection
-where Base: Swift::RandomAccessCollection {
-
-    @inlinable
-    public func index(_ position: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
-        _index(position, constantTimeOffsetBy: distance, limitedBy: limit)
-    }
-}
+where Base: Swift::RandomAccessCollection {}

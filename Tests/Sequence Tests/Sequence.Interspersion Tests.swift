@@ -23,3 +23,11 @@ struct `Sequence.Interspersion Tests` {
         #expect(Array(view) == [1, 0, 2, 0, 3])
     }
 }
+
+extension `Sequence.Interspersion Tests` {
+    @Test(arguments: ["", "a", "ab", "abcd"])
+    func `a bidirectional base is walked in both directions`(base: String) {
+        let expected = Array(base.flatMap { ["-", $0] as [Character] }.dropFirst())
+        `Sequence Tests`.expectBidirectional(Sequence.Interspersion(base: base, separator: "-"), equals: expected)
+    }
+}

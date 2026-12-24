@@ -53,3 +53,17 @@ struct `Sequence.Join Tests` {
         #expect(Array(view) == [1, 2, 0, 3])
     }
 }
+
+extension `Sequence.Join Tests` {
+    @Test(arguments: [[], [""], ["", "ab", "", "c"]] as [[String]], ["", "-", ", "])
+    func `bidirectional segments are walked in both directions`(base: [String], separator: String) {
+        let view = Sequence.Join(base: base, separator: separator)
+        `Sequence Tests`.expectBidirectional(view, equals: Array(base.joined(separator: separator)))
+    }
+
+    @Test
+    func `segments that only move forward are measured and moved over`() {
+        let base = [Set([1]), [], Set([2])]
+        `Sequence Tests`.expectForward(Sequence.Join(base: base, separator: Set([0])), equals: [1, 0, 0, 2])
+    }
+}

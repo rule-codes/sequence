@@ -48,6 +48,17 @@ extension Sequence.Repetition: Swift::Collection {
             _position: _base.index(_base.startIndex, offsetBy: offset)
         )
     }
+
+    @inlinable
+    public func index(_ position: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
+        guard distance != 0 else { return position }
+        guard distance < 0 ? limit <= position : limit >= position else {
+            return index(position, offsetBy: distance)
+        }
+        guard !_base.isEmpty else { return nil }
+        let result = index(position, offsetBy: distance)
+        return (distance < 0 ? result < limit : result > limit) ? nil : result
+    }
 }
 
 extension Sequence.Repetition: Swift::BidirectionalCollection
@@ -69,10 +80,4 @@ where Base: Swift::BidirectionalCollection {
 }
 
 extension Sequence.Repetition: Swift::RandomAccessCollection
-where Base: Swift::RandomAccessCollection {
-
-    @inlinable
-    public func index(_ position: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
-        _index(position, constantTimeOffsetBy: distance, limitedBy: limit)
-    }
-}
+where Base: Swift::RandomAccessCollection {}
