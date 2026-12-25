@@ -28,14 +28,3 @@ extension Sequence.Map where Base: ~Copyable & ~Escapable, Base.Element: Copyabl
         Flat(_base: source, _transform: transform)
     }
 }
-
-extension Sequence.Map where Base: ~Copyable & ~Escapable, Base.Element: Copyable {
-
-    @_lifetime(copy self)
-    @inlinable
-    public consuming func callAsFunction<Output>(
-        _ transform: @escaping (Base.Element) -> Output
-    ) -> Eager<Output> {
-        Self.eager(consume _base, transform)
-    }
-}

@@ -61,6 +61,18 @@ struct `Sequence.Scan Tests` {
     }
 
     @Test
+    func `a scan is walked by its indices`() {
+        let view = Sequence.Scan(base: [1, 2, 3], initial: 0, step: +=)
+        var walked: [Int] = []
+        var index = view.startIndex
+        while index != view.endIndex {
+            walked.append(view[index])
+            index = view.index(after: index)
+        }
+        #expect(walked == [0, 1, 3, 6])
+    }
+
+    @Test
     func `the running value is changed in place`() {
         final class Storage {}
         var copies = 0
