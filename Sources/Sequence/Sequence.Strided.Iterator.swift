@@ -4,15 +4,15 @@ extension Sequence.Strided {
         var base: Base.Iterator
 
         @usableFromInline
-        let step: Int
+        let gap: Int
 
         @usableFromInline
         var skipped: Int
 
         @inlinable
-        init(base: Base.Iterator, step: Int) {
+        init(base: Base.Iterator, gap: Int) {
             self.base = base
-            self.step = step
+            self.gap = gap
             self.skipped = .zero
         }
     }
@@ -21,10 +21,10 @@ extension Sequence.Strided {
 extension Sequence.Strided.Iterator: Swift::IteratorProtocol {
     @inlinable
     public mutating func next() -> Base.Element? {
-        for _ in 0..<skipped {
+        for _ in stride(from: 0, to: skipped, by: 1) {
             guard base.next() != nil else { return nil }
         }
-        skipped = step - 1
+        skipped = gap
         return base.next()
     }
 }

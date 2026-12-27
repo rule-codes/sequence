@@ -6,13 +6,13 @@ extension Sequence {
         let base: Base
 
         @usableFromInline
-        let step: Int
+        let gap: Int
 
         @inlinable
         public init?(base: Base, step: Cardinal) {
             guard step > .zero else { return nil }
             self.base = base
-            self.step = Int(clamping: step)
+            self.gap = Int(clamping: step.subtract.saturating(.one))
         }
     }
 }
@@ -20,7 +20,7 @@ extension Sequence {
 extension Sequence.Strided: Swift::Sequence {
     @inlinable
     public func makeIterator() -> Iterator {
-        Iterator(base: base.makeIterator(), step: step)
+        Iterator(base: base.makeIterator(), gap: gap)
     }
 }
 

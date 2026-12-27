@@ -118,14 +118,14 @@ where Base: Swift::Collection, Base.Element: Swift::Collection, Separator: Swift
         guard distance != 0 else { return position }
         return distance > 0
             ? _advanced(position, by: distance, until: limit)
-            : _receded(position, by: -distance, until: limit)
+            : _receded(position, by: distance, until: limit)
     }
 
     @inlinable
     func _advanced(_ position: Index, by distance: Int, until limit: Index) -> Index? {
         var position = position
         var remaining = distance
-        while position < limit {
+        while remaining > 0 {
             switch position._place {
             case .separator(let separator, let index):
                 if let moved = separator.index(index, offsetBy: remaining, limitedBy: separator.endIndex),
@@ -151,8 +151,9 @@ where Base: Swift::Collection, Base.Element: Swift::Collection, Separator: Swift
             case .end:
                 return nil
             }
+            if position > limit { return nil }
         }
-        return remaining == 0 && position == limit ? position : nil
+        return position
     }
 
     @inlinable
@@ -162,21 +163,21 @@ where Base: Swift::Collection, Base.Element: Swift::Collection, Separator: Swift
         while position > limit {
             switch position._place {
             case .separator(let separator, let index):
-                if let moved = separator.index(index, offsetBy: -remaining, limitedBy: separator.startIndex) {
+                if let moved = separator.index(index, offsetBy: remaining, limitedBy: separator.startIndex) {
                     let result = Index(_segment: position._segment, _place: .separator(separator, moved))
                     return result < limit ? nil : result
                 }
-                remaining -= separator.distance(from: separator.startIndex, to: index)
+                remaining += separator.distance(from: separator.startIndex, to: index)
                 position = _close(of: _base.index(position._segment, offsetBy: -1))
 
             case .content(let index):
                 let content = _base[position._segment]
-                if let moved = content.index(index, offsetBy: -remaining, limitedBy: content.startIndex) {
+                if let moved = content.index(index, offsetBy: remaining, limitedBy: content.startIndex) {
                     let result = Index(_segment: position._segment, _place: .content(moved))
                     return result < limit ? nil : result
                 }
                 guard position._segment != _base.startIndex else { return nil }
-                remaining -= content.distance(from: content.startIndex, to: index)
+                remaining += content.distance(from: content.startIndex, to: index)
                 let previous = _base.index(position._segment, offsetBy: -1)
                 let separator = _separator(_base[previous], content)
                 position = Index(

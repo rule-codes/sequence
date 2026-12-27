@@ -35,3 +35,26 @@ struct `Sequence.Concatenation Tests` {
         #expect(Array(view) == [1, 2, 3])
     }
 }
+
+extension `Sequence.Concatenation Tests` {
+    struct Estimated: Swift::Sequence, IteratorProtocol {
+        let underestimatedCount: Int
+
+        mutating func next() -> Int? { nil }
+    }
+
+    @Test(arguments: [
+        (2, 3, 5), (0, 0, 0), (-1, 4, 4), (.min, .min, 0), (.max, 1, .max), (.max, .max, .max), (.max - 1, 1, .max),
+    ])
+    func `the estimate is the sum of both, and no more than the largest integer`(
+        first: Int,
+        second: Int,
+        expected: Int
+    ) {
+        let view = Sequence.Concatenation(
+            first: Estimated(underestimatedCount: first),
+            second: Estimated(underestimatedCount: second)
+        )
+        #expect(view.underestimatedCount == expected)
+    }
+}

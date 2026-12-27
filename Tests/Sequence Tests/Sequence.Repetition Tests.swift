@@ -125,3 +125,52 @@ extension `Sequence.Repetition Tests` {
         }
     }
 }
+
+extension `Sequence.Repetition Tests` {
+    @Test
+    func `a move past the limit in the largest repetition gives nothing`() {
+        let view = Sequence.Repetition(base: [7], count: Cardinal(UInt(Int.max)))
+        let second = view.index(after: view.startIndex)
+        let last = view.index(view.startIndex, offsetBy: .max - 1)
+
+        #expect(view.index(second, offsetBy: .max, limitedBy: view.endIndex) == nil)
+        #expect(view.index(second, offsetBy: .max - 1, limitedBy: view.endIndex) == view.endIndex)
+        #expect(view.index(last, offsetBy: 2, limitedBy: view.endIndex) == nil)
+        #expect(view.index(last, offsetBy: 1, limitedBy: view.endIndex) == view.endIndex)
+        #expect(view.distance(from: view.startIndex, to: view.endIndex) == .max)
+    }
+
+    @Test
+    func `a move that ends a whole repetition past the last one gives nothing`() {
+        let view = Sequence.Repetition(base: [7, 8], count: Cardinal(UInt(Int.max)))
+        let end = view.endIndex
+        let before = view.index(end, offsetBy: -1)
+
+        #expect(view.index(before, offsetBy: 1, limitedBy: end) == end)
+        #expect(view.index(before, offsetBy: 3, limitedBy: end) == nil)
+        #expect(view.index(before, offsetBy: .max, limitedBy: end) == nil)
+    }
+
+    @Test
+    func `the end holds no element`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Repetition(base: [1, 2], count: 2)
+            _ = view[view.endIndex]
+        }
+    }
+
+    @Test
+    func `an empty repetition has no move but zero`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Repetition(base: [Int](), count: 3)
+            _ = view.index(view.startIndex, offsetBy: 1)
+        }
+    }
+
+    @Test
+    func `more elements than the largest integer have no count`() async {
+        await #expect(processExitsWith: .failure) {
+            _ = Sequence.Repetition(base: [1, 2], count: Cardinal(UInt(Int.max))).count
+        }
+    }
+}

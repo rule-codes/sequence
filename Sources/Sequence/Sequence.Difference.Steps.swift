@@ -25,15 +25,15 @@ extension Sequence.Difference.Steps {
 
     @inlinable
     public func counts() -> (removed: Cardinal, inserted: Cardinal) {
-        var removed: Cardinal = .zero
-        var inserted: Cardinal = .zero
+        var removed: UInt = 0
+        var inserted: UInt = 0
         for step in _storage {
             switch step {
-            case .first: removed = removed.add.saturating(.one)
-            case .second: inserted = inserted.add.saturating(.one)
+            case .first: removed &+= 1
+            case .second: inserted &+= 1
             case .both: break
             }
         }
-        return (removed, inserted)
+        return (Cardinal(removed), Cardinal(inserted))
     }
 }

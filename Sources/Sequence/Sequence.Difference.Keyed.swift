@@ -47,20 +47,20 @@ extension Sequence.Difference.Keyed {
             } else {
                 candidate = nil
             }
-            if let candidate, compatible(Ordinal(UInt(candidate)), Ordinal(UInt(index))) {
+            if let candidate, compatible(Ordinal(UInt(bitPattern: candidate)), Ordinal(UInt(bitPattern: index))) {
                 sources[index] = candidate
                 used[candidate] = true
             }
         }
         let stable = Sequence.Increasing.longest(sources)
         var removed: [Ordinal] = []
-        for index in old.indices where !used[index] {
-            removed.append(Ordinal(UInt(index)))
+        for (index, isUsed) in used.enumerated() where !isUsed {
+            removed.append(Ordinal(UInt(bitPattern: index)))
         }
         self.init(
-            placements: new.indices.map { index in
-                guard let source = sources[index] else { return .inserted }
-                return stable[index] ? .kept(Ordinal(UInt(source))) : .moved(Ordinal(UInt(source)))
+            placements: zip(sources, stable).map { source, isStable in
+                guard let source else { return .inserted }
+                return isStable ? .kept(Ordinal(UInt(bitPattern: source))) : .moved(Ordinal(UInt(bitPattern: source)))
             },
             removed: removed
         )

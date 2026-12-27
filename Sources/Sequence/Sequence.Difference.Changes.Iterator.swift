@@ -1,24 +1,18 @@
-public import Cardinal
 public import Iterator
-public import Ordinal
 
 extension Sequence.Difference.Changes {
 
     public struct Iterator: Iterator::Iterator.`Protocol` {
         @usableFromInline
-        var _storage: [Sequence.Difference.Change<Value>]
+        let _storage: [Sequence.Difference.Change<Value>]
 
         @usableFromInline
-        var _index: Ordinal
-
-        @usableFromInline
-        let _count: Cardinal
+        var _index: Int
 
         @inlinable
         package init(_ storage: [Sequence.Difference.Change<Value>]) {
             self._storage = storage
-            self._index = .zero
-            self._count = Cardinal(UInt(storage.count))
+            self._index = 0
         }
     }
 }
@@ -27,8 +21,8 @@ extension Sequence.Difference.Changes.Iterator {
 
     @inlinable
     public mutating func next() -> Sequence.Difference.Change<Value>? {
-        guard _index < _count else { return nil }
-        defer { _index = _index.successor.saturating() }
+        guard _index < _storage.count else { return nil }
+        defer { _index += 1 }
         return _storage[_index]
     }
 }

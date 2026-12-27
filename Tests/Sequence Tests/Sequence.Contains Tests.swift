@@ -178,3 +178,15 @@ extension `Sequence.Contains Tests`.`Property accessor` {
         #expect(count == 2)
     }
 }
+
+extension `Sequence.Contains Tests` {
+    @Suite struct `Borrowed sources read to their end` {
+        @Test
+        func `borrowing contains is false when no element matches`() throws {
+            let source = Sequence.Fixture.Borrowing.Source([1, 3, 5])
+            #expect(!source.contains { $0 == 2 })
+            let failing = Sequence.Fixture.Borrowing.Failing.Source([1, 3, 5], failAt: 9)
+            #expect(try !failing.contains { $0 == 2 })
+        }
+    }
+}

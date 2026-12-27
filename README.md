@@ -12,14 +12,18 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Sequence", package: "sequence")`
 - `.product(name: "Sequence Test Support", package: "sequence")`
 
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `Sequence` (library)
 - `Sequence Test Support` (library)
-
-## Traits
-
-- `CardinalSpan`
 
 ## Platforms
 
@@ -86,7 +90,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Sequence.Join.Element` (typealias)
 - `Sequence.Join.Index` (struct)
 - `Sequence.Join.Iterator` (struct)
-- `Sequence.Map` (struct)
+- `Sequence.Map` (enum)
 - `Sequence.Map.Compact` (struct)
 - `Sequence.Map.Compact.Element` (typealias)
 - `Sequence.Map.Compact.Iterator` (struct)
@@ -99,6 +103,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Sequence.Map.Flat.Element` (typealias)
 - `Sequence.Map.Flat.Iterator` (struct)
 - `Sequence.Map.Flat.Iterator.Element` (typealias)
+- `Sequence.Omission` (enum)
 - `Sequence.Prefix` (enum)
 - `Sequence.Prefix.First` (struct)
 - `Sequence.Prefix.First.Iterator` (struct)
@@ -120,12 +125,17 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Sequence.Satisfies` (enum)
 - `Sequence.Scan` (struct)
 - `Sequence.Scan.Element` (typealias)
+- `Sequence.Scan.Index` (struct)
 - `Sequence.Scan.Iterator` (struct)
 - `Sequence.Span` (enum)
 - `Sequence.Span.Iterator` (struct)
 - `Sequence.Span.Iterator.Batch` (struct)
 - `Sequence.Span.Iterator.Batch.Failure` (typealias)
 - `Sequence.Span.Iterator.Failure` (typealias)
+- `Sequence.Split` (struct)
+- `Sequence.Split.Iterator` (struct)
+- `Sequence.Strided` (struct)
+- `Sequence.Strided.Iterator` (struct)
 - `Sequence.Unique` (struct)
 - `Sequence.Unique.Element` (typealias)
 - `Sequence.Unique.Iterator` (struct)

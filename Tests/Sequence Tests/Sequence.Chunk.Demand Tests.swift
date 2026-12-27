@@ -390,3 +390,63 @@ extension `Sequence.Chunk.Demand Tests` {
         }
     }
 }
+
+extension `Sequence.Chunk.Demand Tests` {
+    @Suite
+    struct `An adapter ends with its source` {
+        @Test(arguments: [UInt(1), 3, UInt.max])
+        func `A drop of more than the source holds leaves nothing`(maximumCount: UInt) throws {
+            let values = [1, 2]
+            let counted = SequenceDemandLog()
+            try checkChunkDemand(
+                BorrowedDemandSequence(values.span, log: counted).drop(first: 5),
+                expected: [],
+                maximumCount: maximumCount,
+                log: counted
+            )
+            let tested = SequenceDemandLog()
+            try checkChunkDemand(
+                BorrowedDemandSequence(values.span, log: tested).drop(while: { _ in true }),
+                expected: [],
+                maximumCount: maximumCount,
+                log: tested
+            )
+        }
+
+        @Test(arguments: [UInt(1), 3, UInt.max])
+        func `A prefix whose predicate always holds is the whole source`(maximumCount: UInt) throws {
+            let values = [1, 2]
+            let log = SequenceDemandLog()
+            try checkChunkDemand(
+                BorrowedDemandSequence(values.span, log: log).prefix(while: { _ in true }),
+                expected: [1, 2],
+                maximumCount: maximumCount,
+                log: log
+            )
+            try checkScalarValues(
+                BorrowedDemandSequence(values.span, log: SequenceDemandLog()).prefix(while: { _ in true }),
+                expected: [1, 2]
+            )
+        }
+
+        @Test
+        func `A prefix that met the end of its source asks it for no more elements`() throws {
+            let values = [1]
+            let log = SequenceDemandLog()
+            var iterator = BorrowedDemandSequence(values.span, log: log).prefix(while: { _ in true }).makeIterator()
+            for _ in 0..<3 { _ = try iterator.next(maximumCount: Cardinal.one).count }
+            #expect(log.requests == [.one, .one, .zero])
+        }
+
+        @Test
+        func `A prefix that met an element its predicate refuses asks its source for no more elements`() throws {
+            let values = [1, 5, 2]
+            let log = SequenceDemandLog()
+            var iterator = BorrowedDemandSequence(values.span, log: log).prefix(while: { $0 < 3 }).makeIterator()
+            var given: [Int?] = []
+            for _ in 0..<4 { given.append(try iterator.next()) }
+            #expect(given == [1, nil, nil, nil])
+            #expect(log.scalarCalls == 2)
+        }
+    }
+}

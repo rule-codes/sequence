@@ -1,0 +1,1339 @@
+[
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance arithmetic",
+    "digest": "3a45d364aa44b02d-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes two positions of the view, so both parts count elements and their sum is not negative; only Int.min has no negation.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance arithmetic",
+    "digest": "684895ad78c218e2-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and both parts count elements of the view. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance arithmetic",
+    "digest": "e92602452dbb70a0-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and both parts count elements of the view. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance index",
+    "digest": "0a15d433897fd3d3-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes two positions of the view, and one with the case `.second` holds a position of `_second`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance index",
+    "digest": "8fea6b74c4341863-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes two positions of the view, and one with the case `.second` holds a position of `_second`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance index",
+    "digest": "a4eb33c5caeef275-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes two positions of the view, and two of one case are both positions of that collection.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance index",
+    "digest": "aa7f1ffa8bf59323-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes two positions of the view, and two of one case are both positions of that collection.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance index",
+    "digest": "cde97e371c768a59-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and one with the case `.first` holds a position of `_first`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift distance index",
+    "digest": "e46be308b6d7c5a4-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and one with the case `.first` holds a position of `_first`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index arithmetic",
+    "digest": "120762314dccc2a7-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, so `_first.distance` to its end is not negative, and the first guard leaves only a distance that is not negative here: their difference fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index arithmetic",
+    "digest": "831d408c98e8233c-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, so `_second.distance` from its start is not negative, and the first guard leaves only a negative distance here: their sum fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index arithmetic",
+    "digest": "9bb1104920f78e35-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view, so `_first.distance` to its end is not negative, and `guard distance >= 0` stands above: the difference of two numbers that are not negative fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index arithmetic",
+    "digest": "bef61ef07af4e2c3-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view, so `_second.distance` from its start is not negative, and `guard distance < 0` stands above: the sum of a negative and a number that is not negative fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index call",
+    "digest": "52784f3bb90fc69f-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: with a limit that lies behind the move, `index(_:offsetBy:limitedBy:)` is `index(_:offsetBy:)` and takes a distance that stays in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "0ea0a7c87646baad-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view. At the start of `_second` that means that `_first` holds an element.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "19da5636bea642f4-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position and a limit of the view, and two of one case are both positions of that collection.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "1b78e0089c32f460-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it. A forward move from `.second` stays in `_second`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "586f7dd593e49cc5-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, so `index` is one of `_first`; the limit is in `_second`, so the first guard leaves a forward move.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "63daf3f2157f14dc-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view, and one with the case `.second` holds a position of `_second`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "6b38f0fa27a93323-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view, and one with the case `.first` holds a position of `_first`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "6c99c6b780851e1e-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, so `index` is one of `_second`, and only a view that can go backwards may be asked for the negative distance the first guard leaves.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "6ed8da68f3cb9f52-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a distance that stays in the view, so what `remaining` leaves after `_second` stays in `_first`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "7047f729b2c29b23-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a limit in the view, so `limit` is a position of `_second`, and `remaining` is not negative because the move passed `_first.endIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "8c4a0107d253601c-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it. A negative one from `.first` stays in `_first`, and only a view that can go backwards may be asked for it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "a0623e95c8ecff4b-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view, and its case says which of both collections the position belongs to.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "a1fa72881e5648db-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view, and its case says which of both collections the position belongs to.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "a680646546dd5db2-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view, so `index` is one of `_second`, and only a view that can go backwards may be asked for a negative distance.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "ab999c9db4f90593-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` takes a position before the end of the view, and its case says which of both collections the position belongs to.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "ba014d2619569ae8-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` takes a position before the end of the view, and its case says which of both collections the position belongs to.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "bfd4263239a23a4b-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a limit in the view, so `limit` is a position of `_first`, and only a view that can go backwards may be asked for a negative distance.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "c98e47961962417f-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, and one with the case `.second` holds a position of `_second`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "d00dd50811a84de6-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position and a limit of the view, and two of one case are both positions of that collection.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "dd3f3170f4795da4-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a distance that stays in the view, so what `remaining` leaves after `_first` stays in `_second`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "e838a15466c4a410-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view, so `index` is one of `_first`, and `guard distance >= 0` leaves a move towards the limit `_first.endIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift index index",
+    "digest": "f2d2f8a091be20f1-c3e5ce6eddedbff0",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, and one with the case `.first` holds a position of `_first`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift subscript index",
+    "digest": "1bf9f40a55b23d9e-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: the subscript takes a position of an element of the view, and its case says which of both collections the position belongs to.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Concatenation+Swift.Collection.swift subscript index",
+    "digest": "8ecae78f3b4d2938-3e13a58e02596794",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: the subscript takes a position of an element of the view, and its case says which of both collections the position belongs to.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.Changes where Value is CustomStringConvertible.swift hunks precondition",
+    "digest": "9f822344e7ce8482-21f3676b76e25973",
+    "claim": "safe",
+    "reason": "`contextBuffer.append((stringChange, oldLine, newLine))` stands on the line before, so the buffer holds at least one line.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.Changes.Iterator.swift next index",
+    "digest": "3d30212c47769aa0-36dc63cbfe859ef9",
+    "claim": "safe",
+    "reason": "`guard _index < _storage.count` stands above, `_storage` is a constant, and `_index` starts at 0 in `init` and only grows, in `next()`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.Keyed.swift init index",
+    "digest": "738c8e74105fa9a1-e566aba29f112223",
+    "claim": "safe",
+    "reason": "`sources` is made with `count: new.count` and keeps that length, and the loop runs over `new.indices`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.Keyed.swift init index",
+    "digest": "f228ec0b109723c7-e566aba29f112223",
+    "claim": "safe",
+    "reason": "The loop runs over `old.indices.reversed()`, and `old` does not change.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.Keyed.swift init index",
+    "digest": "f72f21b974948a54-e566aba29f112223",
+    "claim": "safe",
+    "reason": "`candidate` comes from `keyed` or `unkeyed`, which the loop over `old.indices` fills with nothing but indices of `old`, and `used` is made with `count: old.count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.Steps.Iterator.swift next index",
+    "digest": "0c7a459f80ef7a9d-db8bc01b9d5a54e0",
+    "claim": "safe",
+    "reason": "`guard _index < _storage.count` stands above, `_storage` is a constant, and `_index` starts at 0 in `init` and only grows, in `next()`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _diff arithmetic",
+    "digest": "0025bc70acd2f52f-5427541804ce4059",
+    "claim": "safe",
+    "reason": "`i` runs over `0...d`, so `2 * i - d` lies from -d to d, and `x` from 0 to d plus the steps of the loop below, which stops at `n`. `d` stands for d entries already in `trace`, so both lie far below Int.max.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _entry arithmetic",
+    "digest": "8806df2d37ff9f47-349df7148eb3864b",
+    "claim": "safe",
+    "reason": "An entry of `trace` is an `x` of `_diff`: at most one for each edit plus the steps of the loop that stops at `n`, so far below Int.max.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _entry index",
+    "digest": "25a7bc73c6a49179-349df7148eb3864b",
+    "claim": "safe",
+    "reason": "`_entry` is called for a row that `_row(before: edits)` found, for edits above 0, and `_diff` appended every row below `edits` in full to `trace`, so the row holds its first entry.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _entry index",
+    "digest": "3b3f5eb965780747-349df7148eb3864b",
+    "claim": "safe",
+    "reason": "`place < edits` holds here, and the row has `edits` entries, which `_diff` appended to `trace` in full.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _entry index",
+    "digest": "49c955e435f83ef7-349df7148eb3864b",
+    "claim": "safe",
+    "reason": "`place < edits` holds here, and the row has `edits` entries, which `_diff` appended to `trace` in full.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _entry index",
+    "digest": "c3663fac95e7a6dd-349df7148eb3864b",
+    "claim": "safe",
+    "reason": "`guard place > 0` stands above and `place` is at most `edits`, so `place - 1` is one of the `edits` entries of the row, which `_diff` appended to `trace` in full.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _row arithmetic",
+    "digest": "3cdbc6733b71c035-1e721f174f713a56",
+    "claim": "safe",
+    "reason": "`edits` is `d` of `_diff` or of the loop of `backtrack`: never negative, and every row up to it is held in `trace`, whose length is half this product at least.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift _row arithmetic",
+    "digest": "5debf4ac7d45382d-1e721f174f713a56",
+    "claim": "safe",
+    "reason": "`edits` is `d` of `_diff` or of the loop of `backtrack`: never negative, and every row up to it is held in `trace`, whose length is half this product at least.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift backtrack arithmetic",
+    "digest": "011567aac226f197-5427541804ce4059",
+    "claim": "safe",
+    "reason": "Either `x > entry.x` holds here, with `entry.x` never negative, or the step is `.first`, where `_entry` gives `left + 1`, at least 1.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift backtrack arithmetic",
+    "digest": "229b212425d9445f-5427541804ce4059",
+    "claim": "safe",
+    "reason": "`k` is the diagonal reached with `d` edits: it starts as `n - m` and moves by one for each edit, so it lies from -d to d, and `d` is at most the length of `trace`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift backtrack arithmetic",
+    "digest": "45ff16e110c71578-5427541804ce4059",
+    "claim": "safe",
+    "reason": "`backtrack` is called by `_diff` alone, with `n` and `m` made by `Swift.max(0, ...)`: the difference of two numbers that are not negative fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift backtrack arithmetic",
+    "digest": "56b92748e5915fe0-5427541804ce4059",
+    "claim": "safe",
+    "reason": "`k` moves by one for each edit, from `n - m` to 0, and lies from -d to d for the `d` edits that are left.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift backtrack arithmetic",
+    "digest": "b3988edd6abf9c30-5427541804ce4059",
+    "claim": "safe",
+    "reason": "`k` moves by one for each edit, from `n - m` to 0, and lies from -d to d for the `d` edits that are left.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift diff index",
+    "digest": "0bb77c384809aaaf-76b22a84298b46a2",
+    "claim": "safe",
+    "reason": "`_diff(old.count, new.count)` calls the closure only under `x < n && y < m`, with `x` never negative, and `n` is `old.count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift diff index",
+    "digest": "1ff0d9a14f9f2957-76b22a84298b46a2",
+    "claim": "safe",
+    "reason": "`_diff(old.count, new.count)` calls the closure only under `x < n && y < m`, with `y` never negative on a diagonal it reached, and `m` is `new.count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift diff index",
+    "digest": "88e58b210ecec12e-76b22a84298b46a2",
+    "claim": "safe",
+    "reason": "`_diff(old.count, new.count)` gives as many steps `.second` and `.both` as `new` has elements, and `newPosition` counts those passed.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Difference.swift diff index",
+    "digest": "d3ad320dff342e63-76b22a84298b46a2",
+    "claim": "safe",
+    "reason": "`_diff(old.count, new.count)` gives as many steps `.first` and `.both` as `old` has elements, and `oldPosition` counts those passed.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest arithmetic",
+    "digest": "47f53e664c60c95e-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`low` and `high` start at 0 and `tails.count` and never leave that range, and `tails` holds at most one index for each element of `elements`: twice the length of an array of eight-byte integers fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest index",
+    "digest": "221b8ef20917fb18-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`while low < high` holds with `high` at most `tails.count`, so `middle` is at least 0 and below `high`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest index",
+    "digest": "506b691fa893a668-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`if low > 0` stands before it, and `low` is at most `high`, which starts at `tails.count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest index",
+    "digest": "779304d5c747f010-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`previous` is made with `count: elements.count`, and the loop runs over `elements.indices`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest index",
+    "digest": "82126ff553756fc2-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`while cursor >= 0` holds, and `cursor` comes from `tails` or `previous`, which hold -1 or an index of `elements`; `members` and `previous` are made with `count: elements.count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest index",
+    "digest": "8f96868b0edbcdc6-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`tails` holds nothing but `index` of the loop over `elements.indices`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest index",
+    "digest": "d8061117aaac7dd4-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`low` is at most `tails.count`, and the branch before took the case that they are equal.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Increasing.swift longest index",
+    "digest": "e9d802f74bc238f3-8905c7a22f314855",
+    "claim": "safe",
+    "reason": "`while cursor >= 0` holds, and `cursor` comes from `tails` or `previous`, which hold -1 or an index of `elements`; `members` and `previous` are made with `count: elements.count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift _move arithmetic",
+    "digest": "28f3f4761f4e3b9a-47794bf868f7903a",
+    "claim": "safe",
+    "reason": "`distance >> 1` is at most half of Int.max and at least half of Int.min, and `parity` lies from -1 to 1, by `_adjustment`, which gives -1 or 0.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift distance arithmetic",
+    "digest": "493d179be70f4623-47794bf868f7903a",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and the view holds one less than twice the elements of `_base`. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift distance arithmetic",
+    "digest": "6ee89a9e8f2dc873-47794bf868f7903a",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and the view holds one less than twice the elements of `_base`. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift distance arithmetic",
+    "digest": "812adbaebfe274b8-47794bf868f7903a",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and the view holds one less than twice the elements of `_base`. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift index call",
+    "digest": "ee761f04d6d4b91e-587cf9b81e0bf462",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: with a limit that lies behind the move, `index(_:offsetBy:limitedBy:)` is `index(_:offsetBy:)` and takes a distance that stays in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift index index",
+    "digest": "3a8260d5647cd1b2-587cf9b81e0bf462",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position and a limit of the view, both made of positions of `_base`, and only a view that can go backwards may be asked for a negative distance.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift index index",
+    "digest": "3d19a9417d57fba2-3933f5885860c8ef",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `_move` halves that distance for `_base`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Interspersion+Swift.Collection.swift index precondition",
+    "digest": "f66c38dfe5ca1bef-3ea9d1c9d305f095",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view. Nothing stands before the first element.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced arithmetic",
+    "digest": "128cb31362e43b52-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, so the distance to the end is not negative, and `while remaining > 0` holds: the difference of two numbers that are not negative fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced arithmetic",
+    "digest": "3254742fc2f97cb3-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, so the distance to the end is not negative, and `while remaining > 0` holds: the difference of two numbers that are not negative fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced call",
+    "digest": "a69deee21161a1b7-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, and one that is not the end names a segment that `_base` holds.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced index",
+    "digest": "27a75b8386256161-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment, and `while remaining > 0` leaves a move towards the limit.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced index",
+    "digest": "90fd612f7ae76bef-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, and one that is not the end names a segment that `_base` holds.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced index",
+    "digest": "9cd4a5fa0450d8b5-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced index",
+    "digest": "b531a5614e82b9c9-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _advanced index",
+    "digest": "f548df844394396e-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment, and `while remaining > 0` leaves a move towards the limit.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _first index",
+    "digest": "5dea3d9326a67e30-637a728e41f71eaa",
+    "claim": "safe",
+    "reason": "`segment` is a segment that `_base` holds, at first by the caller and then by `guard next != _base.endIndex else { return endIndex }`, which also stands before `_base[next]`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _first index",
+    "digest": "99e1405f6facdf96-637a728e41f71eaa",
+    "claim": "safe",
+    "reason": "`segment` is a segment that `_base` holds, at first by the caller and then by `guard next != _base.endIndex else { return endIndex }`, which also stands before `_base[next]`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _last call",
+    "digest": "16471d1fcd69c2bd-4aa4f7e3a5e5d486",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view, so an element precedes it in an earlier segment or separator.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _last index",
+    "digest": "34289d23114fc74f-4aa4f7e3a5e5d486",
+    "claim": "safe",
+    "reason": "`precondition(segment != _base.startIndex, ...)` stands above, so `_base` holds a segment before this one.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _last index",
+    "digest": "67ccccaff2ad6163-4aa4f7e3a5e5d486",
+    "claim": "safe",
+    "reason": "`isEmpty` of the same collection is false in this branch, so an element stands before its `endIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _last index",
+    "digest": "a3bbe3585d4b87f6-4aa4f7e3a5e5d486",
+    "claim": "safe",
+    "reason": "`content.isEmpty` is false in this branch, so an element stands before `content.endIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _last index",
+    "digest": "b2fabc58ee4cce9f-4aa4f7e3a5e5d486",
+    "claim": "safe",
+    "reason": "`isEmpty` of the same collection is false in this branch, so an element stands before its `endIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _last index",
+    "digest": "f1850866439d1db1-4aa4f7e3a5e5d486",
+    "claim": "safe",
+    "reason": "`precondition(segment != _base.startIndex, ...)` stands above, so `_base` holds a segment before this one.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _last precondition",
+    "digest": "ad7a9d36c8b9ec50-4aa4f7e3a5e5d486",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view. Nothing stands before the first element.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _moved call",
+    "digest": "87d1615ce124dbee-56db8b6db05f7236",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: it hands its own arguments on, a position of the view and a distance that stays in it, or with a limit, a limit in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _moved call",
+    "digest": "c3fe2bee22c28edf-56db8b6db05f7236",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: it hands its own arguments on, a position of the view and a distance that stays in it, or with a limit, a limit in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded arithmetic",
+    "digest": "12886c19daca6ba0-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, so the distance from the start is not negative, and `remaining` is negative, since the move did not end in this separator or segment: their sum fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded arithmetic",
+    "digest": "ec66d7fe70c8dda9-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, so the distance from the start is not negative, and `remaining` is negative, since the move did not end in this separator or segment: their sum fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded call",
+    "digest": "a17d4a6bbca5b158-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: only a view that can go backwards may be asked for a negative distance, and a separator stands in a segment that has one before it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded call",
+    "digest": "a23bfc0ad52db058-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: only a view that can go backwards may be asked for a negative distance, and `position > limit` with the position at the end means that `_base` holds the segment of the limit before it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "7f0cd8ea95d19339-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "9f40a842543cbdde-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment, and only a view that can go backwards may be asked for a negative distance.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "a1f9210eec56fab3-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "ac7897c595fff3f3-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, and one that is not the end names a segment that `_base` holds.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "b6ff86ebd6ec7529-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` and `index(_:offsetBy:limitedBy:)` take a position of the view, which holds an index of its separator or segment, and only a view that can go backwards may be asked for a negative distance.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "c8fb33616cb45824-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: only a view that can go backwards may be asked for a negative distance, and `position > limit` with the position at the end means that `_base` holds the segment of the limit before it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "cc069ffc8dc70acd-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: only a view that can go backwards may be asked for a negative distance, and a separator stands in a segment that has one before it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "e2a52df67778f0cb-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: only a view that can go backwards may be asked for a negative distance, and `guard position._segment != _base.startIndex` stands above, so a segment precedes this one.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift _receded index",
+    "digest": "e4d9a156787c029f-ff348c089826ebea",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: only a view that can go backwards may be asked for a negative distance, and `previous` is the segment before one that is not the first, by `guard position._segment != _base.startIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance arithmetic",
+    "digest": "3c4db785e0c18651-77f5a290284b17d8",
+    "claim": "safe",
+    "reason": "`guard start <= end` failed, so `distance(from: end, to: start)` walks forward and gives a number of elements, which is not negative; only Int.min has no negation.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance arithmetic",
+    "digest": "4bbe9ce7a6ac14af-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and each part of `total` counts elements between them. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance arithmetic",
+    "digest": "53ca15bf2c49238d-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and each part of `total` counts elements between them. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance arithmetic",
+    "digest": "71237438b332daaf-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and each part of `total` counts elements between them. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance arithmetic",
+    "digest": "813b8d05f1df87ee-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and each part of `total` counts elements between them. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance call",
+    "digest": "97a0089ef9483db8-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and one that is not the end names a segment that `_base` holds.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance call",
+    "digest": "b283e6b9e47b1240-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` hands on its own two positions of the view, in the other order.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance index",
+    "digest": "029d8dd68cfd0a0f-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and each holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance index",
+    "digest": "19c3346fc7f0492d-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and one that is not the end names a segment that `_base` holds.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance index",
+    "digest": "4f5a9baf4603d482-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and each holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance index",
+    "digest": "59af40a57c026dee-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and each holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift distance index",
+    "digest": "df3e7f96877efe6f-77f5a290284b17d8",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and each holds an index of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index call",
+    "digest": "318b3bc7b61bf151-d1ecad41f0808c41",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: with a limit that lies behind the move, `index(_:offsetBy:limitedBy:)` is `index(_:offsetBy:)` and takes a distance that stays in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index call",
+    "digest": "32ba2fd7ae4dddf5-4aa4f7e3a5e5d486",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position of the view, and a separator stands only in a segment that has one before it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index call",
+    "digest": "44f25041f5002580-4aa4f7e3a5e5d486",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view, so an element precedes it in an earlier segment or separator.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index call",
+    "digest": "983a9ed97a585b0d-4aa4f7e3a5e5d486",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view, so an element precedes it in an earlier segment or separator.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index call",
+    "digest": "9c46a9ef4c9ebdb2-d1ecad41f0808c41",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: it hands its own arguments on, a position of the view and a distance that stays in it, or with a limit, a limit in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index call",
+    "digest": "fe9aa7c4916e9302-d1ecad41f0808c41",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: it hands its own arguments on, a position of the view and a distance that stays in it, or with a limit, a limit in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index index",
+    "digest": "116a9664bd0bdfed-4aa4f7e3a5e5d486",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position of the view, and the guard above leaves an index after the first of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index index",
+    "digest": "5108388fd522e2ce-4aa4f7e3a5e5d486",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position of the view, and the guard above leaves an index after the first of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index index",
+    "digest": "6f4277ad65801a9c-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` takes a position before the end of the view, and every such position holds an index before the end of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index index",
+    "digest": "b940f1243ad8e796-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` takes a position before the end of the view, and every such position holds an index before the end of its separator or segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index precondition",
+    "digest": "59fa921fc703533d-637a728e41f71eaa",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` takes a position before the end of the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift index precondition",
+    "digest": "7aca6ccaf651c6d9-d1ecad41f0808c41",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a distance that stays in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift startIndex call",
+    "digest": "995f0aed2819d667-637a728e41f71eaa",
+    "claim": "safe",
+    "reason": "`_base.isEmpty ? endIndex : ...` stands before the call, so `_base` has an element at its `startIndex`, and `_first(from:)` stops at `_base.endIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift subscript index",
+    "digest": "368800dec515aaeb-f4f104b29f7ca784",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: the subscript takes a position of an element of the view, and only `init(_segment:_place:)` of this package makes one, from an index of the separator or of the segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift subscript index",
+    "digest": "737b0bace2d5b70d-f4f104b29f7ca784",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: the subscript takes a position of an element of the view, and only `init(_segment:_place:)` of this package makes one, from an index of the separator or of the segment.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Join+Swift.Collection.swift subscript precondition",
+    "digest": "d85c7caf4575bfee-f4f104b29f7ca784",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: the subscript takes a position of an element, and the end holds none.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift Sequence.Repetition.distance comparison",
+    "digest": "76909634cbe231c8",
+    "claim": "unnoticeable",
+    "reason": "`guard start._repetition != end._repetition` stands above, so the two are never equal here and `<` and `<=` give the same answer.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift Sequence.Repetition.index comparison",
+    "digest": "5a45616e6b6354b5",
+    "claim": "unnoticeable",
+    "reason": "The guard only chooses between two ways to the same answer: where the distance equals `.max - limit._repetition`, the repetition still fits, so `index(_:offsetBy:)` and the comparison after it answer as `_isWithin` does.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "064e79d3d726d58b-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, so the repetition it ends in is at most `_count`. `index(_:offsetBy:limitedBy:)` comes here only where the repetition fits: `distance < .max - limit._repetition || _isWithin(...)`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "1c8c60d667d1391e-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and a position has a `_repetition` of at least 0.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "22c0b7570d0c4d03-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `skipped` is `-(remaining + 1) / length`, so `skipped * length` is at most `-(remaining + 1)`: the product fits, and so does its sum with the negative `remaining`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "257fc04f8fddb50c-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, so the repetition it ends in is at most `_count`. `index(_:offsetBy:limitedBy:)` comes here only where the repetition fits: `distance < .max - limit._repetition || _isWithin(...)`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "2d965e4edcd57d29-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, so the repetition it ends in is at most `_count`. `index(_:offsetBy:limitedBy:)` comes here only where the repetition fits: `distance < .max - limit._repetition || _isWithin(...)`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "2dd9135df89d51ed-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and an empty view has no distance but 0, which `guard distance != 0` in the caller takes; so `_base` holds an element and `length` is above 0.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "3fc4d4a03ed50519-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and a position has a `_repetition` of at least 0, so what is left after 1 and a `skipped` of at most Int.max is at least Int.min.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "42c0cf2872185731-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and a position has a `_repetition` of at least 0.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "77e63a7f02ff2a4a-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, so the repetition it ends in is at most `_count`. `index(_:offsetBy:limitedBy:)` comes here only where the repetition fits: `distance < .max - limit._repetition || _isWithin(...)`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "7905dc49943d9ffa-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and an empty view has no distance but 0, which `guard distance != 0` in the caller takes; so `_base` holds an element and `length` is above 0.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "9a31f15262585120-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `remaining` is negative here, since the move passed `start` in the lines above, so one more fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "af84517433532cb3-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, so the distance from the start of `_base` is not negative, and `distance < 0` holds here: their sum fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "b1c88c0066a814d2-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, so the distance to the end of `_base` is not negative, and `distance > 0` stands in the caller: their difference fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "d795f5d856aa4690-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and an empty view has no distance but 0, which `guard distance != 0` in the caller takes; so `length` is above 0. `remaining + 1` is at most 0 and above Int.min, so it has a negation.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index arithmetic",
+    "digest": "ff0443989ce48793-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `skipped` is `-(remaining + 1) / length`, so `skipped * length` is at most `-(remaining + 1)`: the product fits, and so does its sum with the negative `remaining`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "29d8c99b523ef147-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `_position` is a position of `_base`; only a view that can go backwards may be asked for a negative distance.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "7c4b07b6955ba419-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `_position` is a position of `_base`; only a view that can go backwards may be asked for a negative distance.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "802b77f67585551e-e12456c7232c550d",
+    "claim": "safe",
+    "reason": "`remaining %= length` stands above, with `length` the count of `_base`, so the move from `start` ends before `end`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "8bf870326438c239-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `_position` is a position of `_base`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "b161362dd8bec296-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `remaining` lies from `-length` to -1 after `remaining += skipped * length`, so the move from `end` stays in `_base`; only a view that can go backwards may be asked for it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "d323e9690bfa8316-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and `_position` is a position of `_base`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "f34ff7c8d7687ece-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:)` takes a position of the view and a distance that stays in it, and only a view that can go backwards may be asked for a negative distance; `end` and `start` are the bounds of `_base`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _index index",
+    "digest": "fe02f772e5cacc44-e12456c7232c550d",
+    "claim": "safe",
+    "reason": "`start` is `_base.startIndex` and `remaining` is not negative, since the move passed `end` in the lines above, so the move goes towards the limit `end`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _isWithin arithmetic",
+    "digest": "5aad870f8ac4fa5a-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, so the distance to the end of `_base` is not negative, and only a distance of at least `.max - limit._repetition`, which is not negative, comes here: their difference fits.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _isWithin arithmetic",
+    "digest": "b17a8c377ef1fb55-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position and a limit of the view, whose `_repetition` both lie from 0 to `_count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift _isWithin index",
+    "digest": "e24f89749f750176-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a position of the view, whose `_position` is a position of `_base`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance arithmetic",
+    "digest": "031e46e3e95f83aa-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, whose `_repetition` lies from 0 to `_count`, and the guard above leaves the first below the second.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance arithmetic",
+    "digest": "3806daf1e1a02b0d-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and each part counts elements between them. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance arithmetic",
+    "digest": "9499dda1c0e11b60-e88a73bb430d1dfd",
+    "claim": "safe",
+    "reason": "`start._repetition > end._repetition` holds here, so `distance(from: end, to: start)` counts forward and is not negative; only Int.min has no negation.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance arithmetic",
+    "digest": "a4dd8431b5361b64-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and each part counts elements between them. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance arithmetic",
+    "digest": "c4346b303a9859a3-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and each part counts elements between them. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance arithmetic",
+    "digest": "fb65df69bdd5ec01-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, whose `_repetition` lies from 0 to `_count`, and the guard above leaves the first below the second.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance call",
+    "digest": "fa042deff1d1d5f7-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` hands on its own two positions of the view, in the other order.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance index",
+    "digest": "18fd1db8f01d4680-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and `_position` of each is a position of `_base`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift distance index",
+    "digest": "867f2a1c7ac3a897-e88a73bb430d1dfd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` takes positions of the view, and `_position` of each is a position of `_base`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index arithmetic",
+    "digest": "2eb98499e46ad533-399af041a7bfde23",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(_:offsetBy:limitedBy:)` takes a limit in the view, whose `_repetition` is never negative.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index arithmetic",
+    "digest": "5251e6a4db8df7b1-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view, so a repetition of `_base`, which then holds an element, precedes it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index arithmetic",
+    "digest": "92b215ebd42f258c-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` takes a position before the end of the view, whose `_repetition` is below `_count`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index call",
+    "digest": "10e101035360842b-399af041a7bfde23",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: with a limit that lies behind the move, `index(_:offsetBy:limitedBy:)` is `index(_:offsetBy:)` and takes a distance that stays in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index call",
+    "digest": "274712ada93c4d36-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: it hands its own arguments on, a position of the view and a distance that stays in it, or with a limit, a limit in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index call",
+    "digest": "7e2aacd836556fba-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: it hands its own arguments on, a position of the view and a distance that stays in it, or with a limit, a limit in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index call",
+    "digest": "83213d21d6d21554-399af041a7bfde23",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: with a limit that lies behind the move, `index(_:offsetBy:limitedBy:)` is `index(_:offsetBy:)` and takes a distance that stays in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index call",
+    "digest": "9f647ed1738ada32-399af041a7bfde23",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: it hands its own arguments on, a position of the view and a distance that stays in it, or with a limit, a limit in the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift index index",
+    "digest": "2e637b83b8c52f18-e12456c7232c550d",
+    "claim": "precondition",
+    "reason": "BidirectionalCollection fixes this signature, which can neither fail nor return nothing: `index(before:)` takes a position after the first of the view, so a repetition of `_base`, which then holds an element, precedes it.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Repetition+Swift.Collection.swift subscript precondition",
+    "digest": "970b3434f9e949ce-34df239849f07cbd",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: the subscript takes a position of an element, and the end holds none.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Scan+Swift.Collection.swift distance arithmetic",
+    "digest": "4daf1ded58469605-abd33bc2fc9b5a6f",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and a seeded view holds one more than `_base`. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Scan+Swift.Collection.swift distance arithmetic",
+    "digest": "e69e3bbfe85ccc34-abd33bc2fc9b5a6f",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `distance(from:to:)` gives the number of elements between two positions, and a seeded view holds one more than `_base`. A sum that does not fit needs a view of more than Int.max elements, whose count no Collection can state.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Scan+Swift.Collection.swift formIndex precondition",
+    "digest": "e855acf3e572d79a-dfdf7c1830128185",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` and `formIndex(after:)` take a position before the end of the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Scan+Swift.Collection.swift index call",
+    "digest": "a772442df603a07a-dfdf7c1830128185",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: `index(after:)` and `formIndex(after:)` take a position before the end of the view.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Scan+Swift.Collection.swift startIndex index",
+    "digest": "2b12df1ae1019681-752192cdcad40df0",
+    "claim": "safe",
+    "reason": "`guard !_base.isEmpty else { return endIndex }` stands above, and `first` is `_base.startIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Scan+Swift.Collection.swift startIndex index",
+    "digest": "f14ef8fb7377fe49-752192cdcad40df0",
+    "claim": "safe",
+    "reason": "`guard !_base.isEmpty else { return endIndex }` stands above, and `first` is `_base.startIndex`.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Scan+Swift.Collection.swift subscript precondition",
+    "digest": "237feca93ec2f228-9af0584682773652",
+    "claim": "precondition",
+    "reason": "Collection fixes this signature, which can neither fail nor return nothing: the subscript takes a position of an element, and the end holds none.",
+    "writer": 10056
+  },
+  {
+    "place": "Sources/Sequence/Sequence.Span.Iterator.swift next index",
+    "digest": "556dd7a608697a57-78992eb0e240149b",
+    "claim": "safe",
+    "reason": "`guard _span.indices.contains(index)` stands above, and `_span` is a constant.",
+    "writer": 10056
+  }
+]

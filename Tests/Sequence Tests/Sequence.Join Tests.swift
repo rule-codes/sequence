@@ -6,6 +6,7 @@ import Testing
 struct `Sequence.Join Tests` {
     static let cases: [[[Int]]] = [
         [], [[]], [[], []], [[1]], [[1, 2], [3]], [[], [1], []], [[1], [], [], [2, 3]],
+        [[1, 2, 3, 4], [5]],
     ]
 
     static func eagerly(_ base: [[Int]], _ separator: ([Int], [Int]) -> [Int]) -> [Int] {
@@ -25,7 +26,7 @@ struct `Sequence.Join Tests` {
         `Sequence Tests`.expectBidirectional(Sequence.Join(base: base, separator: 0), equals: expected)
     }
 
-    @Test(arguments: cases, [[], [0], [8, 9]])
+    @Test(arguments: cases, [[], [0], [8, 9], [7, 8, 9]])
     func `a sequence separator matches the array built eagerly`(
         base: [[Int]],
         separator: [Int]
@@ -65,5 +66,39 @@ extension `Sequence.Join Tests` {
     func `segments that only move forward are measured and moved over`() {
         let base = [Set([1]), [], Set([2])]
         `Sequence Tests`.expectForward(Sequence.Join(base: base, separator: Set([0])), equals: [1, 0, 0, 2])
+    }
+}
+
+extension `Sequence.Join Tests` {
+    @Test
+    func `the end holds no element`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Join(base: [[1], [2]], separator: 0)
+            _ = view[view.endIndex]
+        }
+    }
+
+    @Test
+    func `no position follows the end`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Join(base: [[1], [2]], separator: 0)
+            _ = view.index(after: view.endIndex)
+        }
+    }
+
+    @Test
+    func `no move goes past the end`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Join(base: [[1], [2]], separator: 0)
+            _ = view.index(view.startIndex, offsetBy: 4)
+        }
+    }
+
+    @Test
+    func `no position precedes the first element`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Join(base: [[], [1]], separator: [Int]())
+            _ = view.index(before: view.startIndex)
+        }
     }
 }

@@ -167,3 +167,13 @@ extension `Sequence.Reduce Tests`.`Property accessor` {
         #expect(result == 99)
     }
 }
+
+extension `Sequence.Reduce Tests` {
+    @Suite struct `Borrowed sources read to their end` {
+        @Test
+        func `borrowing reduce adds every chunk of a source that may fail`() throws {
+            let source = Sequence.Fixture.Borrowing.Failing.Source([1, 2, 3], failAt: 9)
+            #expect(try source.reduce(into: 10) { $0 += $1 } == 16)
+        }
+    }
+}

@@ -107,3 +107,21 @@ struct `Sequence.Scan Tests` {
         #expect(read == 3)
     }
 }
+
+extension `Sequence.Scan Tests` {
+    @Test
+    func `the end holds no result`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Scan(base: [1, 2], initial: 0, step: +=)
+            _ = view[view.endIndex]
+        }
+    }
+
+    @Test
+    func `no position follows the end`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Scan(base: [1, 2], initial: 0, step: +=)
+            _ = view.index(after: view.endIndex)
+        }
+    }
+}

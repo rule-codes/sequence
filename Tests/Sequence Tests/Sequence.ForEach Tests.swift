@@ -286,3 +286,15 @@ extension `Sequence.ForEach Tests`.`Property accessor` {
         #expect(visited == [7, 8, 9])
     }
 }
+
+extension `Sequence.ForEach Tests` {
+    @Suite struct `Borrowed sources read to their end` {
+        @Test
+        func `borrowing forEach visits every chunk of a source that may fail`() throws {
+            let source = Sequence.Fixture.Borrowing.Failing.Source([1, 2, 3], failAt: 9)
+            var visited: [Int] = []
+            try source.forEach { visited.append($0) }
+            #expect(visited == [1, 2, 3])
+        }
+    }
+}

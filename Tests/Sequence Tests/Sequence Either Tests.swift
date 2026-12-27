@@ -100,3 +100,33 @@ extension `Sequence.ForEach Tests`.`Either failures` {
         }
     }
 }
+
+extension `Sequence.ForEach Tests`.`Either failures` {
+
+    @Test
+    func `consume hands over every element`() throws {
+        var taken: [Int] = []
+
+        try FailingSequence(elements: [1, 2, 3], failureIndex: nil).consume { (element: consuming Int) throws(BodyError) in
+            taken.append(element)
+        }
+
+        #expect(taken == [1, 2, 3])
+    }
+
+    @Test
+    func `consume wraps body failure on the left`() {
+        do throws(Either<BodyError, SourceError>) {
+            try FailingSequence(elements: [1, 2, 3], failureIndex: 2).consume { (_: consuming Int) throws(BodyError) in
+                throw .rejected
+            }
+            Issue.record("expected body failure")
+        } catch {
+            guard case .left(let failure) = error else {
+                Issue.record("expected left body failure")
+                return
+            }
+            #expect(failure == .rejected)
+        }
+    }
+}

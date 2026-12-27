@@ -216,3 +216,42 @@ extension `Sequence.Difference Tests`.`Sequence differences preserve edit struct
         #expect(changes.collect() == [.first("a"), .first("b")])
     }
 }
+
+extension `Sequence.Difference Tests` {
+    static let short: [[Int]] = (0...5).flatMap { length in
+        (0..<(1 << length)).map { bits in (0..<length).map { (bits >> $0) & 1 } }
+    }
+
+    static func shared(_ old: [Int], _ new: [Int]) -> Int {
+        var row = [Int](repeating: 0, count: new.count + 1)
+        for element in old {
+            var diagonal = 0
+            for column in new.indices {
+                let above = row[column + 1]
+                row[column + 1] = element == new[column] ? diagonal + 1 : max(above, row[column])
+                diagonal = above
+            }
+        }
+        return row[new.count]
+    }
+
+    @Suite struct `Every pair of short sequences` {
+        @Test(arguments: `Sequence.Difference Tests`.short)
+        func `every change rebuilds both sides and keeps the most elements that can be kept`(old: [Int]) {
+            for new in `Sequence.Difference Tests`.short {
+                let changes = Sequence.Difference.diff(old, new).collect()
+                #expect(changes.filter { $0.marker != "+" }.map(\.element) == old)
+                #expect(changes.filter { $0.marker != "-" }.map(\.element) == new)
+                #expect(changes.count { !$0.isChange } == `Sequence.Difference Tests`.shared(old, new))
+            }
+        }
+
+        @Test
+        func `removals stand before insertions where both are equally short`() {
+            #expect(
+                Sequence.Difference.diff(["a", "b", "c"], ["a", "x", "c"]).collect()
+                    == [.both("a"), .first("b"), .second("x"), .both("c")]
+            )
+        }
+    }
+}

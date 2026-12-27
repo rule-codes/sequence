@@ -30,6 +30,6 @@ extension Sequence.Concatenation: Swift::Sequence {
 
     @inlinable
     public var underestimatedCount: Int {
-        _first.underestimatedCount + _second.underestimatedCount
+        Int(clamping: UInt(Swift::max(0, _first.underestimatedCount)) + UInt(Swift::max(0, _second.underestimatedCount)))
     }
 }

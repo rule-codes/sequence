@@ -47,6 +47,12 @@ extension `Sequence Tests` {
                             == (passes ? nil : indices[from + offset])
                     )
                 }
+                if limit >= from {
+                    #expect(view.index(start, offsetBy: .max, limitedBy: bound) == nil)
+                }
+                if limit <= from, lowest(from) < 0 {
+                    #expect(view.index(start, offsetBy: .min, limitedBy: bound) == nil)
+                }
             }
         }
     }

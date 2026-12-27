@@ -149,3 +149,13 @@ extension `Sequence.Satisfies Tests`.`Property accessor` {
         #expect(source.satisfies.none { _ in true })
     }
 }
+
+extension `Sequence.Satisfies Tests` {
+    @Suite struct `Borrowed sources read to their end` {
+        @Test
+        func `borrowing allSatisfy is false when one element fails, and true without elements`() {
+            #expect(!Sequence.Fixture.Borrowing.Source([2, 3, 4]).allSatisfy { $0.isMultiple(of: 2) })
+            #expect(Sequence.Fixture.Borrowing.Source([Int]()).allSatisfy { $0.isMultiple(of: 2) })
+        }
+    }
+}

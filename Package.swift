@@ -15,9 +15,6 @@ let package = Package(
         .library(name: "Sequence", targets: ["Sequence"]),
         .library(name: "Sequence Test Support", targets: ["Sequence Test Support"]),
     ],
-    traits: [
-        .trait(name: "CardinalSpan", description: "CardinalSpan integration")
-    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
 

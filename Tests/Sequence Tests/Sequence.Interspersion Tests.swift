@@ -31,3 +31,13 @@ extension `Sequence.Interspersion Tests` {
         `Sequence Tests`.expectBidirectional(Sequence.Interspersion(base: base, separator: "-"), equals: expected)
     }
 }
+
+extension `Sequence.Interspersion Tests` {
+    @Test
+    func `no position precedes the first element`() async {
+        await #expect(processExitsWith: .failure) {
+            let view = Sequence.Interspersion(base: [1, 2], separator: 0)
+            _ = view.index(before: view.startIndex)
+        }
+    }
+}

@@ -48,23 +48,24 @@ extension Sequence.Span.Iterator {
         maximumCount: some Carrier.`Protocol`<Cardinal>
     ) -> Swift::Span<Element> {
         let take = min(maximumCount.underlying, remaining)
-        guard take > .zero else { return _span.extracting(first: 0) }
+        guard take > .zero else { return Swift::Span<Element>() }
 
         let result =
             _span
             .extracting(droppingFirst: Cardinal(_position))
             .extracting(first: take)
 
-        _position += take
+        _position = _position.advance.saturating(by: take)
         return result
     }
 
     @inlinable
     @_lifetime(self: immortal)
     public mutating func next() -> Element? {
-        guard _position < _count else { return nil }
-        let element = _span[Int(bitPattern: _position)]
-        _position += Cardinal.one
+        let index = Int(bitPattern: _position)
+        guard _span.indices.contains(index) else { return nil }
+        let element = _span[index]
+        _position = _position.successor.saturating()
         return element
     }
 }

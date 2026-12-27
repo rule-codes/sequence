@@ -31,6 +31,12 @@ extension Sequence.Interspersion: Swift::Collection where Base: Swift::Collectio
     }
 
     @inlinable
+    func _move(from position: Index, by distance: Int) -> (offset: Int, isSeparator: Bool) {
+        let parity = (distance & 1) + _adjustment(position)
+        return (offset: (distance >> 1) + ((parity + 1) >> 1), isSeparator: parity & 1 == 1)
+    }
+
+    @inlinable
     public func distance(from start: Index, to end: Index) -> Int {
         2 * _base.distance(from: start._position, to: end._position)
             + _adjustment(end) - _adjustment(start)
@@ -39,13 +45,9 @@ extension Sequence.Interspersion: Swift::Collection where Base: Swift::Collectio
     @inlinable
     public func index(_ position: Index, offsetBy distance: Int) -> Index {
         guard distance != 0 else { return position }
-        let target = _adjustment(position) + distance
-        let isOdd = !target.isMultiple(of: 2)
-        let moved = _base.index(
-            position._position,
-            offsetBy: (target + (isOdd ? 1 : 0)) / 2
-        )
-        return Index(_position: moved, _isSeparator: isOdd && moved != _base.endIndex)
+        let move = _move(from: position, by: distance)
+        let moved = _base.index(position._position, offsetBy: move.offset)
+        return Index(_position: moved, _isSeparator: move.isSeparator && moved != _base.endIndex)
     }
 
     @inlinable
@@ -55,17 +57,12 @@ extension Sequence.Interspersion: Swift::Collection where Base: Swift::Collectio
             return index(position, offsetBy: distance)
         }
         guard !_base.isEmpty else { return nil }
-        let target = _adjustment(position) + distance
-        let isOdd = !target.isMultiple(of: 2)
+        let move = _move(from: position, by: distance)
         guard
-            let moved = _base.index(
-                position._position,
-                offsetBy: (target + (isOdd ? 1 : 0)) / 2,
-                limitedBy: limit._position
-            ),
-            isOdd || moved != _base.endIndex
+            let moved = _base.index(position._position, offsetBy: move.offset, limitedBy: limit._position),
+            move.isSeparator || moved != _base.endIndex
         else { return nil }
-        let result = Index(_position: moved, _isSeparator: isOdd && moved != _base.endIndex)
+        let result = Index(_position: moved, _isSeparator: move.isSeparator && moved != _base.endIndex)
         return (distance < 0 ? result < limit : result > limit) ? nil : result
     }
 }

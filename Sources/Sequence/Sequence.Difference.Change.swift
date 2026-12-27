@@ -1,5 +1,4 @@
-internal import Cardinal
-public import Ordinal
+internal import Ordinal
 
 extension Sequence.Difference {
 
@@ -36,15 +35,15 @@ extension Sequence.Difference.Change {
         }
     }
 
-    public func advance(old: inout Ordinal, new: inout Ordinal) {
+    func advance(old: inout Ordinal, new: inout Ordinal) {
         switch self {
-        case .first: old += .one
+        case .first: old = old.successor.saturating()
 
-        case .second: new += .one
+        case .second: new = new.successor.saturating()
 
         case .both:
-            old += .one
-            new += .one
+            old = old.successor.saturating()
+            new = new.successor.saturating()
         }
     }
 }

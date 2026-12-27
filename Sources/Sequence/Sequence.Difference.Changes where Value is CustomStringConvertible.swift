@@ -4,6 +4,7 @@ internal import Ordinal
 extension Sequence.Difference.Changes where Value: CustomStringConvertible {
 
     public func hunks(contextLines: Cardinal = 3) -> [Sequence.Difference.Hunk] {
+        let context = Int(clamping: contextLines)
         var hunks: [Sequence.Difference.Hunk] = []
         var currentLines: [Sequence.Difference.Change<String>] = []
         var oldStart: Ordinal = .zero
@@ -22,73 +23,49 @@ extension Sequence.Difference.Changes where Value: CustomStringConvertible {
 
             if change.isChange {
                 if !inHunk {
-                    let bufferCount = Cardinal(UInt(contextBuffer.count))
-                    let skip = bufferCount.subtract.saturating(contextLines)
-                    let leading = Array(contextBuffer.dropFirst(skip))
-
-                    oldStart = leading.first?.oldLine ?? oldLine
-                    newStart = leading.first?.newLine ?? newLine
+                    oldStart = contextBuffer.first?.oldLine ?? oldLine
+                    newStart = contextBuffer.first?.newLine ?? newLine
                     oldCount = .zero
                     newCount = .zero
                     currentLines = []
-
-                    for c in leading {
-                        currentLines.append(c.change)
-                        oldCount = oldCount.add.saturating(.one)
-                        newCount = newCount.add.saturating(.one)
-                    }
-
                     inHunk = true
-                } else if !contextBuffer.isEmpty {
-                    for c in contextBuffer {
-                        currentLines.append(c.change)
-                        oldCount = oldCount.add.saturating(.one)
-                        newCount = newCount.add.saturating(.one)
-                    }
+                }
+
+                for line in contextBuffer {
+                    currentLines.append(line.change)
+                    oldCount = oldCount.add.saturating(.one)
+                    newCount = newCount.add.saturating(.one)
                 }
 
                 currentLines.append(stringChange)
-                switch change {
-                case .first: oldCount = oldCount.add.saturating(.one)
-                case .second: newCount = newCount.add.saturating(.one)
-                case .both: break
+                if case .first = change {
+                    oldCount = oldCount.add.saturating(.one)
+                } else {
+                    newCount = newCount.add.saturating(.one)
                 }
 
                 trailingCount = .zero
                 contextBuffer.removeAll()
             } else {
-                var buffered = false
-
-                if inHunk {
-                    if trailingCount < contextLines {
-                        currentLines.append(stringChange)
-                        oldCount = oldCount.add.saturating(.one)
-                        newCount = newCount.add.saturating(.one)
-                        trailingCount = trailingCount.add.saturating(.one)
-                    } else {
-                        contextBuffer.append((stringChange, oldLine, newLine))
-                        buffered = true
-                        if Cardinal(UInt(contextBuffer.count)) > contextLines {
-                            contextBuffer.removeFirst()
-                        }
-
-                        if Cardinal(UInt(contextBuffer.count)) >= contextLines {
-                            hunks.append(
-                                Sequence.Difference.Hunk(
-                                    old: .unified(start: oldStart, count: oldCount),
-                                    new: .unified(start: newStart, count: newCount),
-                                    lines: currentLines
-                                )
-                            )
-                            inHunk = false
-                        }
-                    }
-                }
-
-                if !inHunk && !buffered {
+                if inHunk, trailingCount < contextLines {
+                    currentLines.append(stringChange)
+                    oldCount = oldCount.add.saturating(.one)
+                    newCount = newCount.add.saturating(.one)
+                    trailingCount = trailingCount.add.saturating(.one)
+                } else {
                     contextBuffer.append((stringChange, oldLine, newLine))
-                    if Cardinal(UInt(contextBuffer.count)) > contextLines {
+                    if contextBuffer.count > context {
                         contextBuffer.removeFirst()
+                    }
+                    if inHunk, contextBuffer.count >= context {
+                        hunks.append(
+                            Sequence.Difference.Hunk(
+                                old: .unified(start: oldStart, count: oldCount),
+                                new: .unified(start: newStart, count: newCount),
+                                lines: currentLines
+                            )
+                        )
+                        inHunk = false
                     }
                 }
             }

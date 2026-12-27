@@ -59,8 +59,15 @@ extension Sequence.Repetition: Swift::Collection {
             return _base.index(position._position, offsetBy: distance, limitedBy: limit._position)
                 .map { Index(_repetition: position._repetition, _position: $0) }
         }
+        guard distance < .max - limit._repetition || _isWithin(limit, from: position, by: distance) else { return nil }
         let result = index(position, offsetBy: distance)
         return (distance < 0 ? result < limit : result > limit) ? nil : result
+    }
+
+    @inlinable
+    func _isWithin(_ limit: Index, from position: Index, by distance: Int) -> Bool {
+        let rest = distance - _base.distance(from: position._position, to: _base.endIndex)
+        return rest / _base.count < limit._repetition - position._repetition
     }
 
     @inlinable

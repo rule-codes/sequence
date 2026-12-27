@@ -111,3 +111,13 @@ extension `Sequence.Increasing Tests`.`The longest increasing subsequence is fou
         #expect(members.filter { $0 }.count == 4)
     }
 }
+
+extension `Sequence.Difference.Keyed Tests`.`Keyed differences reuse matching elements and move as few as possible` {
+
+    @Test
+    func `an element without a key is inserted once those without a key are used up`() {
+        let difference = Sequence.Difference.Keyed(old: [nil, 7], new: [nil, nil, 7])
+        #expect(difference.placements == [.kept(Self.o(0)), .inserted, .kept(Self.o(1))])
+        #expect(difference.removed.isEmpty)
+    }
+}
