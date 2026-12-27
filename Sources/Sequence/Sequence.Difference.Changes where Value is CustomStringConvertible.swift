@@ -34,23 +34,23 @@ extension Sequence.Difference.Changes where Value: CustomStringConvertible {
 
                     for c in leading {
                         currentLines.append(c.change)
-                        oldCount += .one
-                        newCount += .one
+                        oldCount = oldCount.add.saturating(.one)
+                        newCount = newCount.add.saturating(.one)
                     }
 
                     inHunk = true
                 } else if !contextBuffer.isEmpty {
                     for c in contextBuffer {
                         currentLines.append(c.change)
-                        oldCount += .one
-                        newCount += .one
+                        oldCount = oldCount.add.saturating(.one)
+                        newCount = newCount.add.saturating(.one)
                     }
                 }
 
                 currentLines.append(stringChange)
                 switch change {
-                case .first: oldCount += .one
-                case .second: newCount += .one
+                case .first: oldCount = oldCount.add.saturating(.one)
+                case .second: newCount = newCount.add.saturating(.one)
                 case .both: break
                 }
 
@@ -62,9 +62,9 @@ extension Sequence.Difference.Changes where Value: CustomStringConvertible {
                 if inHunk {
                     if trailingCount < contextLines {
                         currentLines.append(stringChange)
-                        oldCount += .one
-                        newCount += .one
-                        trailingCount += .one
+                        oldCount = oldCount.add.saturating(.one)
+                        newCount = newCount.add.saturating(.one)
+                        trailingCount = trailingCount.add.saturating(.one)
                     } else {
                         contextBuffer.append((stringChange, oldLine, newLine))
                         buffered = true

@@ -9,7 +9,7 @@ extension Sequenceable where Self: ~Copyable, Element: Copyable {
         var count = Cardinal.zero
         var iterator = self.makeIterator()
         while let element = try iterator.next() {
-            if predicate(element) { count += Cardinal.one }
+            if predicate(element) { count = count.add.saturating(.one) }
         }
         return count
     }

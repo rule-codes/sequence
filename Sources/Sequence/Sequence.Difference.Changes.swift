@@ -31,8 +31,8 @@ extension Sequence.Difference.Changes {
         var inserted: Cardinal = .zero
         for change in _storage {
             switch change {
-            case .first: removed += .one
-            case .second: inserted += .one
+            case .first: removed = removed.add.saturating(.one)
+            case .second: inserted = inserted.add.saturating(.one)
             case .both: break
             }
         }

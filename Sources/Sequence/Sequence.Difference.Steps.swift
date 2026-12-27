@@ -29,8 +29,8 @@ extension Sequence.Difference.Steps {
         var inserted: Cardinal = .zero
         for step in _storage {
             switch step {
-            case .first: removed += .one
-            case .second: inserted += .one
+            case .first: removed = removed.add.saturating(.one)
+            case .second: inserted = inserted.add.saturating(.one)
             case .both: break
             }
         }
