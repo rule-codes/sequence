@@ -5,7 +5,7 @@ extension Sequence.Join {
         var _base: Base.Iterator
 
         @usableFromInline
-        let _separator: (Base.Element, Base.Element) -> Separator
+        let _separator: Sequence.Join<Base, Separator>.Separation
 
         @usableFromInline
         var _segment: Base.Element?
@@ -17,9 +17,9 @@ extension Sequence.Join {
         var _content: Base.Element.Iterator?
 
         @inlinable
-        package init(
+        init(
             _base: Base.Iterator,
-            _separator: @escaping (Base.Element, Base.Element) -> Separator
+            _separator: Sequence.Join<Base, Separator>.Separation
         ) {
             self._base = _base
             self._separator = _separator

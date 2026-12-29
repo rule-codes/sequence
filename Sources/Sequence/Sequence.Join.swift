@@ -6,7 +6,7 @@ extension Sequence {
         let _base: Base
 
         @usableFromInline
-        let _separator: (Base.Element, Base.Element) -> Separator
+        let _separator: Separation
 
         @inlinable
         public init(
@@ -14,12 +14,13 @@ extension Sequence {
             separator: @escaping (Base.Element, Base.Element) -> Separator
         ) {
             self._base = base
-            self._separator = separator
+            self._separator = .between(separator)
         }
 
         @inlinable
         public init(base: Base, separator: Separator) {
-            self.init(base: base, separator: { _, _ in separator })
+            self._base = base
+            self._separator = .fixed(separator)
         }
     }
 }
