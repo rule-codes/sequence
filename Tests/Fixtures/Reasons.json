@@ -259,13 +259,6 @@
     "writer": 10056
   },
   {
-    "place": "Sources/Sequence/Sequence.Difference.Changes where Value is CustomStringConvertible.swift hunks precondition",
-    "digest": "9f822344e7ce8482-21f3676b76e25973",
-    "claim": "safe",
-    "reason": "`contextBuffer.append((stringChange, oldLine, newLine))` stands on the line before, so the buffer holds at least one line.",
-    "writer": 10056
-  },
-  {
     "place": "Sources/Sequence/Sequence.Difference.Changes.Iterator.swift next index",
     "digest": "3d30212c47769aa0-36dc63cbfe859ef9",
     "claim": "safe",
