@@ -60,7 +60,7 @@ extension Sequence.Span.Iterator.Batch {
     }
 
     @inlinable
-    @_lifetime(self: immortal)
+    @_lifetime(self: copy self)
     public mutating func skip(by maximumCount: Cardinal) -> Cardinal {
         let skip = min(maximumCount, remaining)
         _position = _position.advance.saturating(by: skip)

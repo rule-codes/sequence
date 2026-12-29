@@ -60,7 +60,7 @@ extension Sequence.Span.Iterator {
     }
 
     @inlinable
-    @_lifetime(self: immortal)
+    @_lifetime(self: copy self)
     public mutating func next() -> Element? {
         let index = Int(bitPattern: _position)
         guard _span.indices.contains(index) else { return nil }
