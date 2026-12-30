@@ -36,3 +36,8 @@ where Base: ~Copyable & ~Escapable, Element: ~Copyable & ~Escapable {
         Iterator(_base: _base.makeIterator(), _remaining: _count)
     }
 }
+
+extension Sequence.Prefix.First: Swift.Sendable
+where Base: Swift.Sendable & ~Copyable & ~Escapable, Element: Swift.Sendable & ~Copyable & ~Escapable {}
+extension Sequence.Prefix.First: Swift.Equatable where Base: Swift.Equatable, Element: Swift.Equatable {}
+extension Sequence.Prefix.First: Swift.Hashable where Base: Swift.Hashable, Element: Swift.Hashable {}

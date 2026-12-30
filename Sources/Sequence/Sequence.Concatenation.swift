@@ -33,3 +33,6 @@ extension Sequence.Concatenation: Swift::Sequence {
         Int(clamping: UInt(Swift::max(0, _first.underestimatedCount)) + UInt(Swift::max(0, _second.underestimatedCount)))
     }
 }
+
+extension Sequence.Concatenation: Swift.Equatable where First: Swift.Equatable, Second: Swift.Equatable {}
+extension Sequence.Concatenation: Swift.Hashable where First: Swift.Hashable, Second: Swift.Hashable {}

@@ -18,3 +18,6 @@ extension Sequence {
 }
 
 extension Sequence.Repetition: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Sequence.Repetition: Swift.Equatable where Base: Swift.Equatable {}
+extension Sequence.Repetition: Swift.Hashable where Base: Swift.Hashable {}

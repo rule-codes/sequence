@@ -25,3 +25,6 @@ extension Sequence.Strided: Swift::Sequence {
 }
 
 extension Sequence.Strided: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Sequence.Strided: Swift.Equatable where Base: Swift.Equatable {}
+extension Sequence.Strided: Swift.Hashable where Base: Swift.Hashable {}
