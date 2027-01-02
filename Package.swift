@@ -62,7 +62,8 @@ let package = Package(
         .target(
             name: "Sequence Test Support",
             dependencies: [
-                .target(name: "Sequence")
+                .target(name: "Sequence"),
+                .product(name: "Iterator Test Support", package: "iterator"),
             ],
             path: "Tests/Support"
         ),
